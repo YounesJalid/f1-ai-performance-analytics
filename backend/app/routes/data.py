@@ -11,6 +11,8 @@ from fastapi import APIRouter, HTTPException, Query
 from app.config import BASE_DIR, get_settings
 from app.schemas import DriverOut, LapOut, WeatherOut
 from app.ml.pit_probabilities import race_metrics
+from app.services.live_timing import fetch_live_timing
+from app.services.openf1_service import OpenF1Client
 from app.services.race_gaps import gap_to_leader
 from app.utils.frames import records_without_nan
 
@@ -745,94 +747,18 @@ def season_comparison(
 
 
 # ─── Live Timing (OpenF1 proxy) ───────────────────────────────────────────────
+def _live_timing_client() -> OpenF1Client:
+    # No disk cache: live data changes during a session. Short timeout for the dashboard.
+    return OpenF1Client(cache_dir=None, pause_seconds=0.2, max_retries=1, timeout=8)
+
+
 @router.get("/live-timing")
-async def live_timing():
-    """Proxy latest session data from OpenF1 API."""
-    import httpx
+def live_timing() -> dict:
+    """Latest state per driver of the most recent race session, from OpenF1."""
     try:
-        async with httpx.AsyncClient(timeout=8) as client:
-            # Get latest session
-            sess_r = await client.get("https://api.openf1.org/v1/sessions?session_type=Race&order_by=-date_start&limit=1")
-            sessions = sess_r.json()
-            if not sessions:
-                return {"live": False, "session": None, "drivers": []}
-            session = sessions[0]
-            session_key = session.get("session_key")
-
-            # Get positions
-            pos_r = await client.get(f"https://api.openf1.org/v1/position?session_key={session_key}&order_by=-date")
-            positions = pos_r.json()
-
-            # Get intervals
-            int_r = await client.get(f"https://api.openf1.org/v1/intervals?session_key={session_key}&order_by=-date")
-            intervals = int_r.json()
-
-            # Get stints (tyre)
-            stint_r = await client.get(f"https://api.openf1.org/v1/stints?session_key={session_key}")
-            stints = stint_r.json()
-
-            # Get pit stops
-            pit_r = await client.get(f"https://api.openf1.org/v1/pit?session_key={session_key}")
-            pits = pit_r.json()
-
-        # Aggregate latest per driver
-        latest_pos: dict = {}
-        for p in positions:
-            d = str(p.get("driver_number", ""))
-            if d not in latest_pos:
-                latest_pos[d] = p
-
-        latest_int: dict = {}
-        for i in intervals:
-            d = str(i.get("driver_number", ""))
-            if d not in latest_int:
-                latest_int[d] = i
-
-        latest_stint: dict = {}
-        for s in stints:
-            d = str(s.get("driver_number", ""))
-            latest_stint[d] = s
-
-        pit_counts: dict = {}
-        for p in pits:
-            d = str(p.get("driver_number", ""))
-            pit_counts[d] = pit_counts.get(d, 0) + 1
-
-        drivers = []
-        for d, pos in sorted(latest_pos.items(), key=lambda x: x[1].get("position", 99)):
-            interval = latest_int.get(d, {})
-            stint = latest_stint.get(d, {})
-            drivers.append({
-                "driver_number": int(d) if d.isdigit() else d,
-                "position": pos.get("position"),
-                "gap_to_leader": interval.get("gap_to_leader"),
-                "interval": interval.get("interval"),
-                "compound": stint.get("compound"),
-                "tyre_age": stint.get("tyre_age_at_start"),
-                "pit_stops": pit_counts.get(d, 0),
-            })
-
-        from datetime import datetime, timezone
-        session_date = session.get("date_start", "")
-        try:
-            dt = datetime.fromisoformat(session_date.replace("Z", "+00:00"))
-            is_live = (datetime.now(timezone.utc) - dt).total_seconds() < 7200
-        except Exception:
-            is_live = False
-
-        return {
-            "live": is_live,
-            "session": {
-                "name": session.get("session_name"),
-                "circuit": session.get("circuit_short_name"),
-                "country": session.get("country_name"),
-                "date": session_date,
-                "key": session_key,
-            },
-            "drivers": drivers,
-        }
-    except Exception as e:
-        return {"live": False, "session": None, "drivers": [], "error": str(e)}
+        return fetch_live_timing(_live_timing_client())
+    except Exception as error:  # network or API failure: the dashboard shows "not live"
+        return {"live": False, "session": None, "drivers": [], "error": str(error)}
 
 
 # ─── Race Outcome Predictor ───────────────────────────────────────────────────
