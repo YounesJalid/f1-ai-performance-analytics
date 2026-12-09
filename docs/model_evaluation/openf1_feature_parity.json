@@ -1,0 +1,639 @@
+{
+  "generated_on": "2026-12-09",
+  "thresholds": {
+    "categorical_agreement": 0.95,
+    "continuous_correlation": 0.95,
+    "probability_spearman": 0.9
+  },
+  "model": "hist_gradient_boosting, trained on the other 2024 races for each compared race",
+  "races": [
+    {
+      "race_id": "2024_01_bahrain_grand_prix",
+      "round": 1,
+      "session_key": 9472,
+      "total_laps": 57,
+      "rows": {
+        "fastf1_rows": 1066,
+        "openf1_rows": 1066,
+        "matched_rows": 1066,
+        "only_fastf1": 0,
+        "only_openf1": 0,
+        "matched_share_of_fastf1": 1.0
+      },
+      "pit_stops_fastf1": 42,
+      "pit_stops_openf1": 42,
+      "features": {
+        "compound_soft": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_medium": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_hard": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_wet": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "fresh_tyre": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "stint": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "used_two_dry_compounds": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "neutralized": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "rainfall": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "pit_next_lap": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "tyre_age": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "position": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "mae": 0.0056,
+          "max_abs_diff": 1.0,
+          "pearson": 0.9999
+        },
+        "gap_ahead": {
+          "nan_fastf1": 0.0507,
+          "nan_openf1": 0.0507,
+          "nan_agreement": 1.0,
+          "compared_rows": 1012,
+          "mae": 0.0643,
+          "max_abs_diff": 0.488,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "gap_behind": {
+          "nan_fastf1": 0.0469,
+          "nan_openf1": 0.0469,
+          "nan_agreement": 1.0,
+          "compared_rows": 1016,
+          "mae": 0.0637,
+          "max_abs_diff": 0.488,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "lap_delta_stint_best": {
+          "nan_fastf1": 0.0582,
+          "nan_openf1": 0.0582,
+          "nan_agreement": 1.0,
+          "compared_rows": 1004,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "lap_delta_prev3": {
+          "nan_fastf1": 0.1745,
+          "nan_openf1": 0.1745,
+          "nan_agreement": 1.0,
+          "compared_rows": 880,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "lap_delta_field": {
+          "nan_fastf1": 0.0582,
+          "nan_openf1": 0.0582,
+          "nan_agreement": 1.0,
+          "compared_rows": 1004,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "track_temperature": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "mae": 0.0001,
+          "max_abs_diff": 0.1,
+          "pearson": 1.0
+        },
+        "laps_remaining": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0
+        },
+        "race_progress": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1066,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0
+        }
+      },
+      "probabilities": {
+        "rows": 1066,
+        "pit_stops": 42,
+        "base_rate": 0.0394,
+        "threshold": 0.144,
+        "spearman": 0.9971,
+        "mean_abs_diff": 0.0014,
+        "alert_agreement": 0.9925,
+        "alerts_fastf1": 72,
+        "alerts_openf1": 70,
+        "pr_auc_fastf1": 0.291,
+        "pr_auc_openf1": 0.294,
+        "passes": true
+      },
+      "passes": true
+    },
+    {
+      "race_id": "2024_02_saudi_arabian_grand_prix",
+      "round": 2,
+      "session_key": 9480,
+      "total_laps": 50,
+      "rows": {
+        "fastf1_rows": 862,
+        "openf1_rows": 863,
+        "matched_rows": 862,
+        "only_fastf1": 0,
+        "only_openf1": 1,
+        "matched_share_of_fastf1": 1.0
+      },
+      "pit_stops_fastf1": 19,
+      "pit_stops_openf1": 19,
+      "features": {
+        "compound_soft": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_medium": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_hard": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_wet": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "fresh_tyre": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "stint": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "used_two_dry_compounds": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "neutralized": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "rainfall": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "pit_next_lap": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "tyre_age": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "position": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0
+        },
+        "gap_ahead": {
+          "nan_fastf1": 0.0557,
+          "nan_openf1": 0.0557,
+          "nan_agreement": 1.0,
+          "compared_rows": 814,
+          "mae": 0.0792,
+          "max_abs_diff": 6.487,
+          "pearson": 0.9975,
+          "passes": true
+        },
+        "gap_behind": {
+          "nan_fastf1": 0.0522,
+          "nan_openf1": 0.0522,
+          "nan_agreement": 0.9954,
+          "compared_rows": 815,
+          "mae": 0.0614,
+          "max_abs_diff": 0.419,
+          "pearson": 0.9999,
+          "passes": true
+        },
+        "lap_delta_stint_best": {
+          "nan_fastf1": 0.0742,
+          "nan_openf1": 0.0742,
+          "nan_agreement": 1.0,
+          "compared_rows": 798,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "lap_delta_prev3": {
+          "nan_fastf1": 0.1717,
+          "nan_openf1": 0.1717,
+          "nan_agreement": 1.0,
+          "compared_rows": 714,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "lap_delta_field": {
+          "nan_fastf1": 0.0742,
+          "nan_openf1": 0.0742,
+          "nan_agreement": 1.0,
+          "compared_rows": 798,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "track_temperature": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "mae": 0.0002,
+          "max_abs_diff": 0.2,
+          "pearson": 0.9999
+        },
+        "laps_remaining": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0
+        },
+        "race_progress": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 862,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0
+        }
+      },
+      "probabilities": {
+        "rows": 862,
+        "pit_stops": 19,
+        "base_rate": 0.022,
+        "threshold": 0.1056,
+        "spearman": 0.9957,
+        "mean_abs_diff": 0.0021,
+        "alert_agreement": 0.9954,
+        "alerts_fastf1": 99,
+        "alerts_openf1": 99,
+        "pr_auc_fastf1": 0.0645,
+        "pr_auc_openf1": 0.0549,
+        "passes": true
+      },
+      "passes": true
+    },
+    {
+      "race_id": "2024_09_canadian_grand_prix",
+      "round": 9,
+      "session_key": 9531,
+      "total_laps": 70,
+      "rows": {
+        "fastf1_rows": 1207,
+        "openf1_rows": 1210,
+        "matched_rows": 1207,
+        "only_fastf1": 0,
+        "only_openf1": 3,
+        "matched_share_of_fastf1": 1.0
+      },
+      "pit_stops_fastf1": 42,
+      "pit_stops_openf1": 42,
+      "features": {
+        "compound_soft": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_medium": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_hard": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "compound_wet": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "fresh_tyre": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "stint": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "used_two_dry_compounds": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "neutralized": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 0.9983,
+          "passes": true
+        },
+        "rainfall": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 0.9992,
+          "passes": true
+        },
+        "pit_next_lap": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "agreement": 1.0,
+          "passes": true
+        },
+        "tyre_age": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "position": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "mae": 0.0025,
+          "max_abs_diff": 1.0,
+          "pearson": 1.0
+        },
+        "gap_ahead": {
+          "nan_fastf1": 0.0563,
+          "nan_openf1": 0.0563,
+          "nan_agreement": 1.0,
+          "compared_rows": 1139,
+          "mae": 0.1329,
+          "max_abs_diff": 42.154,
+          "pearson": 0.997,
+          "passes": true
+        },
+        "gap_behind": {
+          "nan_fastf1": 0.0505,
+          "nan_openf1": 0.0514,
+          "nan_agreement": 0.9992,
+          "compared_rows": 1145,
+          "mae": 0.3497,
+          "max_abs_diff": 159.921,
+          "pearson": 0.9292,
+          "passes": false
+        },
+        "lap_delta_stint_best": {
+          "nan_fastf1": 0.1682,
+          "nan_openf1": 0.1698,
+          "nan_agreement": 0.9983,
+          "compared_rows": 1002,
+          "mae": 0.0113,
+          "max_abs_diff": 3.032,
+          "pearson": 0.9908,
+          "passes": true
+        },
+        "lap_delta_prev3": {
+          "nan_fastf1": 0.2916,
+          "nan_openf1": 0.2933,
+          "nan_agreement": 0.9983,
+          "compared_rows": 853,
+          "mae": 0.002,
+          "max_abs_diff": 1.26,
+          "pearson": 0.9997,
+          "passes": true
+        },
+        "lap_delta_field": {
+          "nan_fastf1": 0.1682,
+          "nan_openf1": 0.1698,
+          "nan_agreement": 0.9983,
+          "compared_rows": 1002,
+          "mae": 0.0021,
+          "max_abs_diff": 0.1125,
+          "pearson": 1.0,
+          "passes": true
+        },
+        "track_temperature": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "mae": 0.0009,
+          "max_abs_diff": 0.8,
+          "pearson": 1.0
+        },
+        "laps_remaining": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0
+        },
+        "race_progress": {
+          "nan_fastf1": 0.0,
+          "nan_openf1": 0.0,
+          "nan_agreement": 1.0,
+          "compared_rows": 1207,
+          "mae": 0.0,
+          "max_abs_diff": 0.0,
+          "pearson": 1.0
+        }
+      },
+      "probabilities": {
+        "rows": 1207,
+        "pit_stops": 42,
+        "base_rate": 0.0348,
+        "threshold": 0.1076,
+        "spearman": 0.9868,
+        "mean_abs_diff": 0.0015,
+        "alert_agreement": 0.9983,
+        "alerts_fastf1": 70,
+        "alerts_openf1": 72,
+        "pr_auc_fastf1": 0.0795,
+        "pr_auc_openf1": 0.0784,
+        "passes": true
+      },
+      "passes": false
+    }
+  ],
+  "conclusion": "Not usable as a drop-in source as is: at least one threshold is missed on 2024_09_canadian_grand_prix (details below)."
+}
