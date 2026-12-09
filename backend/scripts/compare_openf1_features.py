@@ -177,7 +177,7 @@ def main() -> None:
     conclusion = (
         f"OpenF1 reproduces the pit features of the {len(races)} races within the thresholds."
         if not failed
-        else f"Not usable as a drop-in source as is: {', '.join(failed)} miss at least one threshold (details below)."
+        else f"Not usable as a drop-in source as is: at least one threshold is missed on {', '.join(failed)} (details below)."
     )
     report = {
         "generated_on": date.today().isoformat(),
@@ -189,7 +189,11 @@ def main() -> None:
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "openf1_feature_parity.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    (output_dir / "openf1_feature_parity.md").write_text(_markdown(report), encoding="utf-8")
+    markdown = _markdown(report)
+    notes = output_dir / "openf1_feature_parity_notes.md"  # hand-written explanations, kept separate from the numbers
+    if notes.exists():
+        markdown += "\n" + notes.read_text(encoding="utf-8")
+    (output_dir / "openf1_feature_parity.md").write_text(markdown, encoding="utf-8")
     print(conclusion)
 
 
