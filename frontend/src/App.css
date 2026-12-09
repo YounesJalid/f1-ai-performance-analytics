@@ -1564,3 +1564,22 @@ p  { color: var(--text-secondary); font-size: 0.9rem; }
   .tab-btn { font-size:9px; padding:8px 8px; }
   .hero h1 { font-size:20px; }
 }
+
+/* ── Pit probability (replay) ── */
+.pitp-root { border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 12px; background: var(--bg-elevated); display: flex; flex-direction: column; gap: 6px; }
+.pitp-title { font-size: 11px; font-weight: 700; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.06em; display: flex; align-items: center; gap: 8px; }
+.pitp-badge { font-size: 9px; color: var(--cyan); border: 1px solid rgba(0,210,255,0.35); border-radius: 3px; padding: 1px 5px; letter-spacing: 0.08em; }
+.pitp-note { font-size: 10px; color: var(--text-secondary); margin: 0; }
+.pitp-race { font-size: 10px; color: var(--text-secondary); margin: 0; font-family: var(--font-mono); }
+.pitp-list { display: flex; flex-direction: column; gap: 3px; }
+.pitp-empty { font-size: 10px; color: var(--text-dim); }
+.pitp-row { display: grid; grid-template-columns: 8px 34px 1fr 44px 52px; align-items: center; gap: 6px; padding: 2px 0; }
+.pitp-dot { width: 7px; height: 7px; border-radius: 50%; }
+.pitp-code { font-size: 11px; font-weight: 700; color: var(--text-primary); }
+.pitp-bar { position: relative; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; }
+.pitp-fill { height: 100%; background: var(--text-secondary); border-radius: 3px; }
+.pitp-row.is-alert .pitp-fill { background: var(--amber); }
+.pitp-threshold { position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--text-primary); opacity: 0.6; }
+.pitp-value { font-size: 10px; font-family: var(--font-mono); color: var(--text-secondary); text-align: right; }
+.pitp-row.is-alert .pitp-value { color: var(--amber); }
+.pitp-actual { font-size: 9px; font-weight: 700; color: var(--green); background: rgba(0,255,136,0.1); padding: 1px 4px; border-radius: 3px; text-align: center; }

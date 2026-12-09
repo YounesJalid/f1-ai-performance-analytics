@@ -23,6 +23,7 @@ import {
   type WeatherPoint,
   type WeatherPrediction,
   type GapChartResponse,
+  type PitProbabilityResponse,
   type SectorDeltaResponse,
   type SeasonComparisonResponse,
   type RacePredictorResponse,
@@ -327,6 +328,7 @@ export default function App() {
   const [collectionMessage, setCollectionMessage] = useState<string | null>(null)
   const [predictions, setPredictions] = useState<PredictionState>({ recommendations: [] })
   const [gapChart, setGapChart] = useState<GapChartResponse | null>(null)
+  const [pitProbabilities, setPitProbabilities] = useState<PitProbabilityResponse | null>(null)
   const [sectorDelta, setSectorDelta] = useState<SectorDeltaResponse | null>(null)
   const [seasonComparison, setSeasonComparison] = useState<SeasonComparisonResponse | null>(null)
   const [racePredictorData, setRacePredictorData] = useState<RacePredictorResponse | null>(null)
@@ -403,6 +405,7 @@ export default function App() {
         setCircuitMap(mapData)
         // fetch gap chart and race predictor in background
         api.gapChart(dataset).then(setGapChart).catch(() => setGapChart(null))
+        api.pitProbabilities(dataset).then(setPitProbabilities).catch(() => setPitProbabilities(null))
         api.racePredictor(dataset).then(setRacePredictorData).catch(() => setRacePredictorData(null))
         const nextDrv = driverData.some((d) => d.code === driverCode) ? driverCode : driverData[0]?.code ?? ''
         setDriverCode(nextDrv)
@@ -776,7 +779,7 @@ export default function App() {
         {activeTab === 'replay' && <>
           <Panel title="Historical Race Replay" kicker="REAL LAP DATA" className="wide">
             {loading.data ? <SkeletonBlock rows={4} /> : (
-              <HistoricalReplay sequence={sequence} circuitMap={circuitMap} tick={replayTick} />
+              <HistoricalReplay sequence={sequence} circuitMap={circuitMap} tick={replayTick} pitProbabilities={pitProbabilities?.dataset === dataset ? pitProbabilities : null} />
             )}
           </Panel>
           <Panel title="Race Trace — Position Evolution" kicker="ALL DRIVERS" className="wide">

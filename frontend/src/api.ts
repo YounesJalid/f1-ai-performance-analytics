@@ -328,6 +328,7 @@ export const api = {
     request<SeasonComparisonResponse>(`/season-comparison?season=${season}&driver_a=${driverA}&driver_b=${driverB}`),
   liveTiming: () => request<LiveTimingResponse>('/live-timing'),
   racePredictor: (dataset: DatasetId) => request<RacePredictorResponse>(`/race-predictor?dataset=${dataset}`),
+  pitProbabilities: (dataset: DatasetId) => request<PitProbabilityResponse>(`/pit-probabilities?dataset=${dataset}`),
   biometricTimeline: (dataset: DatasetId, driver: string) =>
     request<BiometricTimelineResponse>(`/biometric-timeline?dataset=${dataset}&driver=${driver}`),
   fatigueHeatmap: (dataset: DatasetId) =>
@@ -385,4 +386,24 @@ export type BiometricTimelineResponse = { dataset: string; driver: string; laps:
 export type FatigueHeatmapResponse = {
   dataset: string; drivers: string[]; laps: number[]
   matrix: Record<string, Record<string, number>>
+}
+
+export type PitProbabilityRow = {
+  driver_code: string
+  lap_number: number
+  pit_next_lap_probability: number
+  alert: number
+  actual_pit_next_lap: number
+}
+export type PitProbabilityResponse = {
+  dataset: string
+  available: boolean
+  source: string | null
+  target: string
+  race_metrics: {
+    rows: number; pit_stops: number; alerts: number; true_alerts: number
+    precision: number; recall: number; pr_auc: number | null; prevalence: number; threshold: number
+  } | null
+  cv_reference: { pr_auc: number; prevalence: number; precision: number; recall: number } | null
+  rows: PitProbabilityRow[]
 }

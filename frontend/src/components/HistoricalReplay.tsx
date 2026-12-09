@@ -1,6 +1,7 @@
 import { useMemo, useEffect, useRef, useState } from 'react'
-import type { RaceSequenceResponse } from '../api'
+import type { PitProbabilityResponse, RaceSequenceResponse } from '../api'
 import { buildCircuitGeometry } from './CircuitMap'
+import { PitProbabilityPanel } from './PitProbabilityPanel'
 
 // ─── colors ───────────────────────────────────────────────────────────────────
 const DRIVER_COLORS: string[] = [
@@ -129,8 +130,10 @@ export function HistoricalReplay({
   sequence,
   circuitMap,
   tick: _tick,  // external tick ignored — we use our own clock
+  pitProbabilities = null,
 }: {
   sequence: RaceSequenceResponse | null
+  pitProbabilities?: PitProbabilityResponse | null
   circuitMap: { corners?: unknown[]; rotation?: number | null; map_available?: boolean } | null
   tick: number
 }) {
@@ -235,6 +238,11 @@ export function HistoricalReplay({
     laps.sort((a, b) => a - b)
     return laps[Math.floor(laps.length / 2)]
   }, [driverStates])
+
+  const currentLaps = useMemo(
+    () => Object.fromEntries(driverStates.filter((d) => d.lap > 0).map((d) => [d.driver, d.lap])),
+    [driverStates],
+  )
 
   const progressPct = maxRaceTime > 0 ? Math.min(100, (raceTime / maxRaceTime) * 100) : 0
 
@@ -349,6 +357,8 @@ export function HistoricalReplay({
           ))}
         </div>
       </div>
+
+      <PitProbabilityPanel data={pitProbabilities} currentLaps={currentLaps} colors={colorMap} />
 
       {/* Progress bar */}
       <div className="replay-progress-wrap">
