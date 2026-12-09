@@ -8,8 +8,9 @@ import fastf1
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 
-from app.config import get_settings
+from app.config import BASE_DIR, get_settings
 from app.schemas import DriverOut, LapOut, WeatherOut
+from app.ml.pit_probabilities import race_metrics
 from app.services.race_gaps import gap_to_leader
 from app.utils.frames import records_without_nan
 
@@ -551,6 +552,48 @@ def replay(dataset: str = Query(..., description="Processed dataset folder"), li
         "source": trace["source"],
         "message": "Historical replay uses stored session/lap data. Not live race data.",
         "rows": trace["rows"],
+    }
+
+
+PIT_PROBABILITY_FILE = "pit_probabilities.csv"
+PIT_METRICS_FILE = BASE_DIR.parent / "docs" / "model_evaluation" / "pit_next_lap_metrics.json"
+
+
+def _pit_model_cv_reference() -> dict | None:
+    """Pooled grouped-CV figures of the pit model, as written by train_pit_model.py."""
+    if not PIT_METRICS_FILE.exists():
+        return None
+    report = json.loads(PIT_METRICS_FILE.read_text(encoding="utf-8"))
+    pooled = report["grouped_cv_5_folds_by_grand_prix"]["hist_gradient_boosting"]["pooled"]
+    return {key: round(float(pooled[key]), 3) for key in ("pr_auc", "prevalence", "precision", "recall")}
+
+
+@router.get("/pit-probabilities")
+def pit_probabilities(dataset: str = Query(..., description="Processed race dataset folder")) -> dict:
+    """Out-of-sample next-lap pit probabilities for replaying a race.
+
+    Generated offline by scripts/export_pit_probabilities.py: each race is
+    scored by a model trained on the other races only. Missing file means
+    the race was not exported (qualifying, 2025, or script not run).
+    """
+    if not re.fullmatch(r"[\w-]+", dataset):
+        raise HTTPException(status_code=400, detail="Invalid dataset name")
+    base = {
+        "dataset": dataset,
+        "target": "Pit entry at the end of lap n+1, scored with data known at the end of lap n",
+        "cv_reference": _pit_model_cv_reference(),
+    }
+    path = _processed_dir() / dataset / PIT_PROBABILITY_FILE
+    if not path.exists():
+        return {**base, "available": False, "source": None, "race_metrics": None, "rows": []}
+    frame = pd.read_csv(path)
+    rows = frame[["driver_code", "lap_number", "pit_next_lap_probability", "alert", "actual_pit_next_lap"]]
+    return {
+        **base,
+        "available": True,
+        "source": str(frame["source"].iloc[0]),
+        "race_metrics": race_metrics(frame),
+        "rows": records_without_nan(rows),
     }
 
 
