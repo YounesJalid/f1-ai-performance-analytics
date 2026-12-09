@@ -121,7 +121,7 @@ cd ../frontend
 npm run build        # TypeScript check + production build
 ```
 
-Both run on every push and pull request through GitHub Actions (`.github/workflows/ci.yml`).
+Both run on every push (all branches) and pull request through GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Limits (honest scope)
 
