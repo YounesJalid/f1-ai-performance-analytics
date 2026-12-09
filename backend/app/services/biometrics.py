@@ -5,6 +5,8 @@ publicly available from FastF1/OpenF1. These values are simulated from public
 telemetry proxies for demonstration and must not be presented as medical data.
 """
 
+from app.services.feature_engineering import stint_length_or_tyre_age
+
 
 def simulate_biometrics(payload: dict) -> dict[str, float]:
     braking = float(payload.get("braking_intensity", 0.3))
@@ -13,7 +15,7 @@ def simulate_biometrics(payload: dict) -> dict[str, float]:
     track_temp = float(payload.get("track_temperature", payload.get("air_temperature", 25)))
     humidity = float(payload.get("humidity", 50))
     degradation = max(float(payload.get("lap_time_delta", 0)), 0) + max(float(payload.get("speed_loss", 0)), 0) * 0.08
-    stint = min(float(payload.get("stint_length", payload.get("tyre_age", 0))) / 35, 1.0)
+    stint = min(stint_length_or_tyre_age(payload) / 35, 1.0)
 
     heat_stress = min(1.0, max(track_temp - 30, 0) / 30 * 0.7 + max(humidity - 55, 0) / 45 * 0.3)
     physical_load = min(1.0, braking * 0.3 + high_speed * 0.25 + duration * 0.2 + heat_stress * 0.15 + stint * 0.1)

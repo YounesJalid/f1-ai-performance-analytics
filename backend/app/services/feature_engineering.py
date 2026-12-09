@@ -9,6 +9,14 @@ def encode_compound(compound: str | None) -> int:
     return COMPOUND_MAP.get((compound or "UNKNOWN").upper(), 0)
 
 
+def stint_length_or_tyre_age(payload: dict) -> float:
+    """Stint length, falling back to tyre age when the field is absent or null."""
+    stint_length = payload.get("stint_length")
+    if stint_length is None:
+        stint_length = payload.get("tyre_age") or 0
+    return float(stint_length)
+
+
 def pitstop_features(payload: dict) -> dict[str, float]:
     tyre_age = float(payload.get("tyre_age", 0))
     lap_delta = float(payload.get("lap_time_delta", 0))
@@ -49,7 +57,7 @@ def fatigue_features(payload: dict) -> dict[str, float]:
     humidity = float(payload.get("humidity", 50))
     performance_degradation = max(float(payload.get("lap_time_delta", 0)), 0) + max(float(payload.get("speed_loss", 0)), 0) * 0.08
     tyre_degradation = tyre_features(payload)["tyre_wear_index"]
-    stint_length = float(payload.get("stint_length", payload.get("tyre_age", 0)))
+    stint_length = stint_length_or_tyre_age(payload)
     # Public F1 data does not include real driver heart-rate or recovery data.
     # This overload estimate therefore uses telemetry/race-context proxies only.
     return {
