@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from app.config import get_settings
 from app.schemas import DriverOut, LapOut, WeatherOut
+from app.services.race_gaps import gap_to_leader
 from app.utils.frames import records_without_nan
 
 router = APIRouter(tags=["race data"])
@@ -507,47 +508,12 @@ def pitstops(dataset: str = Query(..., description="Processed dataset folder")) 
     return {"dataset": dataset, "source": "FastF1 pit in/out lap markers", "rows": rows}
 
 
-def _compute_gap_to_leader(rows: list[dict]) -> list[dict]:
-    """
-    Compute real gap_to_leader using cumulative lap time per driver.
-    Leader at any lap is the driver with lowest total cumulative race time so far.
-    """
-    from collections import defaultdict
-    driver_cumulative: dict[str, float] = defaultdict(float)
-
-    # Group by lap in order
-    by_lap: dict[int, list[dict]] = {}
-    for row in rows:
-        lap = row.get("lap_number")
-        if lap is not None:
-            by_lap.setdefault(lap, []).append(row)
-
-    for lap_number in sorted(by_lap.keys()):
-        lap_rows = by_lap[lap_number]
-        for row in lap_rows:
-            driver = row.get("driver_code")
-            lap_time = row.get("lap_time_seconds")
-            if driver and isinstance(lap_time, (int, float)) and lap_time > 0:
-                driver_cumulative[driver] += lap_time
-            row["_cum"] = driver_cumulative.get(driver)
-
-        valid_cum = [row["_cum"] for row in lap_rows if row.get("_cum") is not None]
-        if valid_cum:
-            leader_time = min(valid_cum)
-            for row in lap_rows:
-                if row.get("_cum") is not None:
-                    row["gap_to_leader"] = round(row["_cum"] - leader_time, 3)
-                else:
-                    row["gap_to_leader"] = None
-        for row in lap_rows:
-            row.pop("_cum", None)
-
-    return rows
-
-
 @router.get("/race-sequence")
 def race_sequence(dataset: str = Query(..., description="Processed dataset folder"), limit: int = Query(2000, ge=1, le=4000)) -> dict:
-    laps = pd.read_csv(_processed_file(dataset, "laps.csv")).head(limit)
+    laps = pd.read_csv(_processed_file(dataset, "laps.csv"))
+    # Gaps need every driver's laps, so compute them before applying the limit.
+    laps["gap_to_leader"] = gap_to_leader(laps)
+    laps = laps.head(limit)
     rows = []
     for row in records_without_nan(laps):
         pit_in_value = row.get("PitInTime")
@@ -558,7 +524,7 @@ def race_sequence(dataset: str = Query(..., description="Processed dataset folde
             "lap_number": int(row["lap_number"]) if row.get("lap_number") is not None else None,
             "position": int(row["position"]) if row.get("position") is not None else None,
             "lap_time_seconds": lap_time,
-            "gap_to_leader": None,  # computed below
+            "gap_to_leader": row.get("gap_to_leader"),
             "compound": row.get("compound"),
             "tyre_age": row.get("tyre_age"),
             "pit_in": pd.notna(pit_in_value) and pit_in_value != "",
@@ -568,8 +534,7 @@ def race_sequence(dataset: str = Query(..., description="Processed dataset folde
             "sector3_seconds": row.get("sector3_seconds"),
         })
 
-    rows = _compute_gap_to_leader(rows)
-    return {"dataset": dataset, "source": "FastF1 lap data — gap_to_leader = real cumulative time delta", "rows": rows}
+    return {"dataset": dataset, "source": "FastF1 lap data, gap_to_leader from session time at lap end", "rows": rows}
 
 
 @router.get("/race-trace")
@@ -636,22 +601,14 @@ def gap_chart(dataset: str = Query(...)):
     if not laps_path.exists():
         return {"dataset": dataset, "rows": []}
     df = pd.read_csv(laps_path)
-    required = {"driver_code", "lap_number", "lap_time_seconds"}
-    if not required.issubset(df.columns):
+    if not {"driver_code", "lap_number", "Time"}.issubset(df.columns):
         return {"dataset": dataset, "rows": []}
-    df = df.dropna(subset=["driver_code", "lap_number", "lap_time_seconds"])
+    df["gap"] = gap_to_leader(df)
+    df["race_time"] = pd.to_timedelta(df["Time"], errors="coerce").dt.total_seconds().round(3)
+    df = df.dropna(subset=["driver_code", "lap_number", "gap"]).sort_values(["driver_code", "lap_number"])
     df["lap_number"] = df["lap_number"].astype(int)
-    df["lap_time_seconds"] = df["lap_time_seconds"].astype(float)
-    # cumulative race time per driver
-    df = df.sort_values(["driver_code", "lap_number"])
-    df["cum_time"] = df.groupby("driver_code")["lap_time_seconds"].cumsum()
-    # leader cum time per lap
-    leader = df.groupby("lap_number")["cum_time"].min().reset_index()
-    leader.columns = ["lap_number", "leader_cum"]
-    df = df.merge(leader, on="lap_number")
-    df["gap"] = (df["cum_time"] - df["leader_cum"]).round(3)
-    rows = df[["driver_code", "lap_number", "gap", "cum_time"]].rename(
-        columns={"driver_code": "driver", "lap_number": "lap", "cum_time": "race_time"}
+    rows = df[["driver_code", "lap_number", "gap", "race_time"]].rename(
+        columns={"driver_code": "driver", "lap_number": "lap"}
     ).to_dict(orient="records")
     return {"dataset": dataset, "rows": rows}
 
