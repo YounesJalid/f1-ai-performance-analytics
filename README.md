@@ -1,5 +1,7 @@
 # F1 AI Performance Analytics
 
+[![CI](https://github.com/YounesJalid/f1-ai-performance-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/YounesJalid/f1-ai-performance-analytics/actions/workflows/ci.yml)
+
 Full-stack data & AI application for Formula 1 race analysis: telemetry, lap times, tyre strategy, pit stops, weather impact and AI race-engineer recommendations, built on public FastF1 data.
 
 > Formula 1 module I built on my own during my AI / Data / Software internship at **Skills4Mind** (April to June 2026, remote), inside a team project on AI for sports performance and injury prevention.
@@ -20,6 +22,46 @@ Full-stack data & AI application for Formula 1 race analysis: telemetry, lap tim
 - **Rule-based scores**: tyre degradation level, driver overload proxy and weather risk, computed with transparent, fixed formulas (not machine learning).
 - **Race engineer messages**: recommendation engine combining the pit model with the rule-based scores.
 - **Dashboard (React + TypeScript + Recharts)**: circuit map, telemetry charts (speed, throttle, brake, RPM, gear), tyre strategy, lap heatmap, gap chart, sector delta, historical replay, strategy simulator, driver comparison.
+
+## Results: next-lap pit stop model
+
+**Task.** For each driver at the end of lap *n*, predict whether they enter the pit lane at the end of lap *n+1*.
+The label is the real FastF1 `PitInTime`; features only use information known at the end of lap *n*
+(tyre age and compound, stint, position, gaps, recent pace, track status, weather).
+
+**Data.** 24 races of the 2024 season, 25,283 driver-laps, 749 pit stops (2.96 % positives).
+
+**Protocol.** Splits by Grand Prix (no race in both train and test), decision threshold chosen on the
+training races only, fixed hyperparameters. Compared with a per-compound tyre-age rule.
+
+| Model | PR-AUC (CV by GP) | Recall | F1 | PR-AUC (last 6 races) | Recall | F1 |
+|---|---|---|---|---|---|---|
+| Random classifier (= base rate) | 0.030 | | | 0.028 | | |
+| Tyre-age rule (per compound) | 0.038 | 0.385 | 0.077 | 0.056 | 0.521 | 0.100 |
+| Logistic regression | 0.080 | 0.284 | 0.153 | **0.133** | 0.331 | **0.238** |
+| HistGradientBoosting (deployed) | **0.130** | 0.336 | **0.185** | 0.125 | 0.467 | 0.184 |
+
+What this shows, honestly:
+
+- The model ranks pit stops clearly better than the tyre-age rule and chance (ROC-AUC 0.81 vs 0.60 for the rule).
+- It is **not** a reliable decision tool: at the chosen threshold it misses about 2 pit stops out of 3 and most
+  alerts are false. Pit stops triggered by a safety car starting on the next lap cannot be anticipated.
+- On the last 6 races, logistic regression is slightly better than the boosted model; the deployed model
+  was chosen on the cross-validation results.
+
+Full report: [`docs/model_evaluation/pit_next_lap_report.md`](docs/model_evaluation/pit_next_lap_report.md).
+Tyre degradation, driver overload and weather risk are **rule-based scores**, not trained models.
+
+## Screenshots
+
+Strategy panels after an analysis (2024 Bahrain GP, Albon): the pit stop panel shows the model's probability of
+pitting on the next lap; tyre, overload and weather panels are rule-based scores.
+
+![Strategy panels](docs/screenshots/strategy-panels.png)
+
+Tyre strategy (stints per driver, real FastF1 data, 2024 Bahrain GP):
+
+![Tyre strategy](docs/screenshots/tyre-strategy.png)
 
 ## Architecture
 
@@ -73,8 +115,13 @@ A `Dockerfile` and `docker-compose.yml` are provided for the backend.
 
 ```bash
 cd backend
-pytest -q
+pytest -q            # 42 tests: data pipeline, pit dataset (label alignment, no future data),
+                     # grouped evaluation, rule-based scores, API routes. No network or FastF1 cache needed.
+cd ../frontend
+npm run build        # TypeScript check + production build
 ```
+
+Both run on every push and pull request through GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Limits (honest scope)
 

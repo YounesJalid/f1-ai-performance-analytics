@@ -236,7 +236,7 @@ export function RecommendationsPanel({ recommendations }: { recommendations: Rec
           )}
         </div>
       ))}
-      <p className="source-note">AI race engineer · Recommendations from ML models trained on FastF1 historical data.</p>
+      <p className="source-note">Race engineer messages · Pit stop from the ML model (real pit entries), tyres, fatigue and weather from rule-based scores.</p>
     </div>
   )
 }
