@@ -52,6 +52,28 @@ What this shows, honestly:
 Full report: [`docs/model_evaluation/pit_next_lap_report.md`](docs/model_evaluation/pit_next_lap_report.md).
 Tyre degradation, driver overload and weather risk are **rule-based scores**, not trained models.
 
+### Replay with the pit probability
+
+The historical replay shows, lap by lap, each driver's probability of entering the pits at the end of the lap
+in progress. The deployed model was trained on every 2024 race, so its scores on those races would be in-sample
+and too optimistic. The replay therefore uses **out-of-fold** scores: each race is scored by a model trained
+without it, with the same 5-fold split by Grand Prix as the evaluation above (pooled, these scores give the same
+PR-AUC of 0.130).
+
+The panel highlights drivers above the threshold, marks the drivers who really pitted on that lap, and shows the
+precision and recall of the alerts on the replayed race. These vary a lot from race to race: on 2024 Bahrain,
+42 pit entries, 52 alerts, 13 correct (precision 25 %, recall 31 %); recall ranges from 8 % (Australia) to
+83 % (United States). The probabilities are generated offline:
+
+```bash
+cd backend
+python scripts/export_pit_probabilities.py   # needs data/processed/pit_next_lap_2024.csv
+```
+
+Only 2024 races are available: the 2025 races cannot be loaded from the offline FastF1 cache yet.
+
+![Replay with pit probability](docs/screenshots/replay-pit-probability.png)
+
 ## Screenshots
 
 Fastest-lap telemetry with the circuit map (2024 Bahrain GP, Albon; real FastF1 car data):
@@ -105,6 +127,7 @@ python scripts/collect_fastf1.py --year 2024 --grand-prix Monaco --session R
 python scripts/import_processed_to_db.py
 python scripts/build_pit_dataset.py --year 2024   # needs the 2024 races in the FastF1 cache
 python scripts/train_pit_model.py
+python scripts/export_pit_probabilities.py        # out-of-fold pit probabilities for the replay
 uvicorn app.main:app --reload     # API docs: http://127.0.0.1:8000/docs
 
 # Frontend
@@ -119,8 +142,9 @@ A `Dockerfile` and `docker-compose.yml` are provided for the backend.
 
 ```bash
 cd backend
-pytest -q            # 42 tests: data pipeline, pit dataset (label alignment, no future data),
-                     # grouped evaluation, rule-based scores, API routes. No network or FastF1 cache needed.
+pytest -q            # 63 tests: data pipeline, pit dataset (label alignment, no future data),
+                     # grouped evaluation, out-of-fold replay scores (no race scored by a model that saw it),
+                     # rule-based scores, API routes. No network or FastF1 cache needed.
 cd ../frontend
 npm run build        # TypeScript check + production build
 ```
