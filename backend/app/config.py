@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env")
 
     app_name: str = "F1 AI Performance Optimization API"
-    database_url: str = Field("postgresql+psycopg2://f1:f1@localhost:5432/f1_ai", alias="DATABASE_URL")
+    database_url: str = Field("sqlite:///./f1_ai.db", alias="DATABASE_URL")
     fastf1_cache_dir: str = str(BASE_DIR / "data" / "fastf1_cache")
     raw_data_dir: str = str(BASE_DIR / "data" / "raw")
     processed_data_dir: str = str(BASE_DIR / "data" / "processed")
