@@ -112,7 +112,7 @@ export function BiometricTimeline({ data }: { data: BiometricTimelineResponse | 
             <XAxis dataKey="lap" tick={AXIS} />
             <YAxis tick={AXIS} domain={[0, 8]} unit="G" width={50} />
             <Tooltip contentStyle={{ background:'#13131f', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8, fontSize:11 }}
-              formatter={(v:unknown, name:string) => [`${(v as number).toFixed(2)}G`, name]} labelFormatter={l=>`Lap ${l}`} />
+              formatter={(v:unknown, name?:string|number) => [`${(v as number).toFixed(2)}G`, String(name ?? '')]} labelFormatter={l=>`Lap ${l}`} />
             <Legend wrapperStyle={{ fontSize:9 }} />
             {pitLines}
             <ReferenceLine y={5.5} stroke="#e10600" strokeDasharray="4 2" strokeWidth={1}
@@ -134,7 +134,7 @@ export function BiometricTimeline({ data }: { data: BiometricTimelineResponse | 
             <YAxis yAxisId="ta" orientation="right" tick={AXIS} unit=" lps" width={40} />
             <Tooltip contentStyle={{ background:'#13131f', border:'1px solid rgba(255,255,255,0.1)', borderRadius:8, fontSize:11 }}
               labelFormatter={l=>`Lap ${l}`}
-              formatter={(v:unknown, name:string) => name === 'Lap Time' ? [`${(v as number).toFixed(3)}s`, name] : [`${v} laps`, name]} />
+              formatter={(v:unknown, name?:string|number) => name === 'Lap Time' ? [`${(v as number).toFixed(3)}s`, name] : [`${v} laps`, String(name ?? '')]} />
             <Legend wrapperStyle={{ fontSize:9 }} />
             {pitLines}
             <Line yAxisId="lt" type="monotone" dataKey="lap_time" name="Lap Time" stroke="#00ff88" strokeWidth={1.5} dot={(p:any) => {

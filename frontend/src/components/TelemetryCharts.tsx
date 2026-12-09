@@ -70,6 +70,8 @@ export function TelemetryCharts({
   driverA: string
   driverB?: string
 }) {
+  const chartRef = useRef<HTMLDivElement>(null)
+
   if (!telemetry?.frames.length) {
     return (
       <div className="tel-empty">
@@ -92,8 +94,6 @@ export function TelemetryCharts({
       speedDelta: cf != null && f.speed != null && cf.speed != null ? f.speed - cf.speed : null,
     }
   })
-
-  const chartRef = useRef<HTMLDivElement>(null)
 
   async function exportPNG() {
     const el = chartRef.current
