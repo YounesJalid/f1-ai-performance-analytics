@@ -7,6 +7,7 @@ feature code. Known differences (documented in the parity report):
 
 - ``Time`` is the lap end (``date_start + lap_duration``) measured from the
   session start; only differences between times are used by the features.
+- ``LapTime`` is left empty on lap 1, as in FastF1 (standing start).
 - ``FreshTyre`` is not published by OpenF1: approximated by
   ``tyre_age_at_start == 0``.
 - ``TrackStatus`` is rebuilt from race control messages: "4" while a safety
@@ -73,7 +74,8 @@ def to_fastf1_laps(
         {
             "Driver": df["driver_number"].map(codes),
             "LapNumber": df["lap_number"].astype(float),
-            "LapTime": duration,
+            # FastF1 leaves LapTime empty on lap 1 (standing start); do the same.
+            "LapTime": duration.where(df["lap_number"] > 1),
             "Time": df["_end"] - start,
         }
     )

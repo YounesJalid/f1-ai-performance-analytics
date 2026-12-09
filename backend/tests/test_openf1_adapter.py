@@ -47,6 +47,7 @@ def test_times_tyres_and_pits_follow_fastf1_conventions() -> None:
     ver2 = _lap(out, "VER", 2)
     assert ver2["Time"] == pd.Timedelta(seconds=200)  # lap end from session start
     assert ver2["LapTime"] == pd.Timedelta(seconds=100)
+    assert pd.isna(_lap(out, "VER", 1)["LapTime"])  # standing start, as in FastF1
     assert pd.notna(ver2["PitInTime"]) and pd.isna(ver2["PitOutTime"])
     ver3 = _lap(out, "VER", 3)
     assert pd.notna(ver3["PitOutTime"]) and pd.isna(ver3["PitInTime"])
