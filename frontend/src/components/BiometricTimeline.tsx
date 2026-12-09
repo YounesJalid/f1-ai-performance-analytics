@@ -80,7 +80,7 @@ export function BiometricTimeline({ data }: { data: BiometricTimelineResponse | 
               label={{ value: 'High Risk', position: 'right', fill: '#e10600', fontSize: 8 }} />
             <ReferenceLine y={155} stroke="#ffd700" strokeDasharray="4 2" strokeWidth={1}
               label={{ value: 'Moderate', position: 'right', fill: '#ffd700', fontSize: 8 }} />
-            <Line type="monotone" dataKey="heart_rate" stroke="#ff4fbf" strokeWidth={2} dot={false} connectNulls />
+            <Line isAnimationActive={false} type="monotone" dataKey="heart_rate" stroke="#ff4fbf" strokeWidth={2} dot={false} connectNulls />
           </LineChart>
         </ResponsiveContainer>
       </ChartBlock>
@@ -99,7 +99,7 @@ export function BiometricTimeline({ data }: { data: BiometricTimelineResponse | 
               label={{ value: 'High Risk', position: 'right', fill: '#e10600', fontSize: 8 }} />
             <ReferenceLine y={0.4} stroke="#ffd700" strokeDasharray="4 2" strokeWidth={1}
               label={{ value: 'Moderate', position: 'right', fill: '#ffd700', fontSize: 8 }} />
-            <Line type="monotone" dataKey="overload_score" stroke="#b784ff" strokeWidth={2} dot={false} connectNulls />
+            <Line isAnimationActive={false} type="monotone" dataKey="overload_score" stroke="#b784ff" strokeWidth={2} dot={false} connectNulls />
           </LineChart>
         </ResponsiveContainer>
       </ChartBlock>
@@ -117,9 +117,9 @@ export function BiometricTimeline({ data }: { data: BiometricTimelineResponse | 
             {pitLines}
             <ReferenceLine y={5.5} stroke="#e10600" strokeDasharray="4 2" strokeWidth={1}
               label={{ value: 'Braking limit', position: 'right', fill: '#e10600', fontSize: 8 }} />
-            <Line type="monotone" dataKey="g_total_max" name="G Total (max)" stroke="#e10600" strokeWidth={2} dot={false} connectNulls />
-            <Line type="monotone" dataKey="lon_g_max"   name="Longitudinal G" stroke="#ff8800" strokeWidth={1.5} dot={false} strokeDasharray="4 2" connectNulls />
-            <Line type="monotone" dataKey="lat_g_max"   name="Lateral G" stroke="#00d2ff" strokeWidth={1.5} dot={false} strokeDasharray="4 2" connectNulls />
+            <Line isAnimationActive={false} type="monotone" dataKey="g_total_max" name="G Total (max)" stroke="#e10600" strokeWidth={2} dot={false} connectNulls />
+            <Line isAnimationActive={false} type="monotone" dataKey="lon_g_max"   name="Longitudinal G" stroke="#ff8800" strokeWidth={1.5} dot={false} strokeDasharray="4 2" connectNulls />
+            <Line isAnimationActive={false} type="monotone" dataKey="lat_g_max"   name="Lateral G" stroke="#00d2ff" strokeWidth={1.5} dot={false} strokeDasharray="4 2" connectNulls />
           </LineChart>
         </ResponsiveContainer>
       </ChartBlock>
@@ -137,12 +137,12 @@ export function BiometricTimeline({ data }: { data: BiometricTimelineResponse | 
               formatter={(v:unknown, name?:string|number) => name === 'Lap Time' ? [`${(v as number).toFixed(3)}s`, name] : [`${v} laps`, String(name ?? '')]} />
             <Legend wrapperStyle={{ fontSize:9 }} />
             {pitLines}
-            <Line yAxisId="lt" type="monotone" dataKey="lap_time" name="Lap Time" stroke="#00ff88" strokeWidth={1.5} dot={(p:any) => {
+            <Line isAnimationActive={false} yAxisId="lt" type="monotone" dataKey="lap_time" name="Lap Time" stroke="#00ff88" strokeWidth={1.5} dot={(p:any) => {
               const cmpd = laps[p.index]?.compound ?? ''
               const col = COMPOUND_COLORS[cmpd] ?? '#6b7280'
               return <circle key={p.key} cx={p.cx} cy={p.cy} r={3} fill={col} stroke="none" />
             }} connectNulls />
-            <Line yAxisId="ta" type="stepAfter" dataKey="tyre_age" name="Tyre Age" stroke="#6b7280" strokeWidth={1} dot={false} strokeDasharray="3 3" connectNulls />
+            <Line isAnimationActive={false} yAxisId="ta" type="stepAfter" dataKey="tyre_age" name="Tyre Age" stroke="#6b7280" strokeWidth={1} dot={false} strokeDasharray="3 3" connectNulls />
           </LineChart>
         </ResponsiveContainer>
       </ChartBlock>

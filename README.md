@@ -54,6 +54,10 @@ Tyre degradation, driver overload and weather risk are **rule-based scores**, no
 
 ## Screenshots
 
+Fastest-lap telemetry with the circuit map (2024 Bahrain GP, Albon; real FastF1 car data):
+
+![Telemetry](docs/screenshots/telemetry.png)
+
 Strategy panels after an analysis (2024 Bahrain GP, Albon): the pit stop panel shows the model's probability of
 pitting on the next lap; tyre, overload and weather panels are rule-based scores.
 

@@ -82,7 +82,7 @@ export function GapChart({ data }: { data: GapChartResponse | null }) {
             itemSorter={(item) => (item.value as number) ?? 0}
           />
           {drivers.map((d, i) => (
-            <Line
+            <Line isAnimationActive={false}
               key={d}
               type="monotone"
               dataKey={d}
