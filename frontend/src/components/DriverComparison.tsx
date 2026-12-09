@@ -65,11 +65,11 @@ export function DriverComparison({ data, driverA, driverB }: {
           <YAxis tick={{ fill: '#6b7280', fontSize: 10 }} />
           <Tooltip contentStyle={{ background: '#13131f', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 11 }} />
           <Legend wrapperStyle={{ fontSize: 10, paddingTop: 8 }} />
-          <Bar dataKey={`${driverA} Pts`} fill="#e10600" radius={[2,2,0,0]}>
+          <Bar isAnimationActive={false} dataKey={`${driverA} Pts`} fill="#e10600" radius={[2,2,0,0]}>
             <LabelList dataKey={`${driverA} Pts`} position="top" fontSize={8} fill="#e10600"
               formatter={(v: unknown) => { const n = v as number; return n > 0 ? String(n) : '' }} />
           </Bar>
-          <Bar dataKey={`${driverB} Pts`} fill="#00d2ff" radius={[2,2,0,0]}>
+          <Bar isAnimationActive={false} dataKey={`${driverB} Pts`} fill="#00d2ff" radius={[2,2,0,0]}>
             <LabelList dataKey={`${driverB} Pts`} position="top" fontSize={8} fill="#00d2ff"
               formatter={(v: unknown) => { const n = v as number; return n > 0 ? String(n) : '' }} />
           </Bar>
@@ -84,8 +84,8 @@ export function DriverComparison({ data, driverA, driverB }: {
           <YAxis reversed tick={{ fill: '#6b7280', fontSize: 10 }} domain={[1, 20]} />
           <Tooltip contentStyle={{ background: '#13131f', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 8, fontSize: 11 }} />
           <Legend wrapperStyle={{ fontSize: 10, paddingTop: 8 }} />
-          <Line dataKey={`${driverA} Pos`} stroke="#e10600" dot={{ r: 3 }} strokeWidth={2} connectNulls />
-          <Line dataKey={`${driverB} Pos`} stroke="#00d2ff" dot={{ r: 3 }} strokeWidth={2} connectNulls />
+          <Line isAnimationActive={false} dataKey={`${driverA} Pos`} stroke="#e10600" dot={{ r: 3 }} strokeWidth={2} connectNulls />
+          <Line isAnimationActive={false} dataKey={`${driverB} Pos`} stroke="#00d2ff" dot={{ r: 3 }} strokeWidth={2} connectNulls />
         </LineChart>
       </ResponsiveContainer>
     </div>

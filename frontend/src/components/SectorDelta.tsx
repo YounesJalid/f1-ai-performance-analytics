@@ -77,9 +77,9 @@ export function SingleDriverSectors({ sequence, driverCode }: {
             formatter={(v: unknown) => [`${(v as number).toFixed(3)}s`]}
           />
           <Legend wrapperStyle={{ fontSize: 10 }} />
-          <Line type="monotone" dataKey="S1" stroke={S_COLORS.s1} dot={false} strokeWidth={1.5} connectNulls />
-          <Line type="monotone" dataKey="S2" stroke={S_COLORS.s2} dot={false} strokeWidth={1.5} connectNulls />
-          <Line type="monotone" dataKey="S3" stroke={S_COLORS.s3} dot={false} strokeWidth={1.5} connectNulls />
+          <Line isAnimationActive={false} type="monotone" dataKey="S1" stroke={S_COLORS.s1} dot={false} strokeWidth={1.5} connectNulls />
+          <Line isAnimationActive={false} type="monotone" dataKey="S2" stroke={S_COLORS.s2} dot={false} strokeWidth={1.5} connectNulls />
+          <Line isAnimationActive={false} type="monotone" dataKey="S3" stroke={S_COLORS.s3} dot={false} strokeWidth={1.5} connectNulls />
         </LineChart>
       </ResponsiveContainer>
     </div>
@@ -137,7 +137,7 @@ export function SectorDeltaChart({ data, driverA, driverB }: {
                   }}
                   labelFormatter={l => `Lap ${l}`}
                 />
-                <Bar dataKey={sector} radius={[2,2,0,0]}
+                <Bar isAnimationActive={false} dataKey={sector} radius={[2,2,0,0]}
                   fill={color}
                   label={{ position: 'top', fontSize: 7, fill: '#6b7280',
                     formatter: (v: unknown) => { const n = v as number; return n != null && Math.abs(n) > 0.05 ? `${n>0?'+':''}${n.toFixed(2)}` : '' } }}>

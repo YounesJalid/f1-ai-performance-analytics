@@ -161,9 +161,9 @@ export function TelemetryCharts({
             <XAxis dataKey="distance" tick={AXIS_STYLE} tickFormatter={(v) => `${(v / 1000).toFixed(1)}km`} minTickGap={80} />
             <YAxis width={36} tick={AXIS_STYLE} unit="" domain={[0, 380]} />
             <Tooltip content={<TelTip />} />
-            <Area type="monotone" dataKey="speed" name={`${driverA} (km/h)`} stroke="#00d2ff" fill="url(#speedGrad)" strokeWidth={2} dot={false} connectNulls />
+            <Area isAnimationActive={false} type="monotone" dataKey="speed" name={`${driverA} (km/h)`} stroke="#00d2ff" fill="url(#speedGrad)" strokeWidth={2} dot={false} connectNulls />
             {compFrames.length > 0 && (
-              <Area type="monotone" dataKey={`speed_${driverB}`} name={`${driverB ?? 'B'} (km/h)`} stroke="#ffb700" fill="url(#speedGradB)" strokeWidth={1.5} dot={false} connectNulls strokeDasharray="4 2" />
+              <Area isAnimationActive={false} type="monotone" dataKey={`speed_${driverB}`} name={`${driverB ?? 'B'} (km/h)`} stroke="#ffb700" fill="url(#speedGradB)" strokeWidth={1.5} dot={false} connectNulls strokeDasharray="4 2" />
             )}
           </AreaChart>
         </ResponsiveContainer>
@@ -200,8 +200,8 @@ export function TelemetryCharts({
             <XAxis dataKey="distance" tick={AXIS_STYLE} tickFormatter={(v) => `${(v / 1000).toFixed(1)}km`} minTickGap={80} />
             <YAxis width={36} tick={AXIS_STYLE} domain={[0, 110]} unit="%" />
             <Tooltip content={<TelTip />} />
-            <Area type="monotone" dataKey="throttle" name="Throttle %" stroke="#00ff88" fill="url(#thrGrad)" strokeWidth={1.5} dot={false} connectNulls />
-            <Area type="monotone" dataKey="brake_pct" name="Brake %" stroke="#e10600" fill="url(#brakeGrad)" strokeWidth={1.5} dot={false} connectNulls />
+            <Area isAnimationActive={false} type="monotone" dataKey="throttle" name="Throttle %" stroke="#00ff88" fill="url(#thrGrad)" strokeWidth={1.5} dot={false} connectNulls />
+            <Area isAnimationActive={false} type="monotone" dataKey="brake_pct" name="Brake %" stroke="#e10600" fill="url(#brakeGrad)" strokeWidth={1.5} dot={false} connectNulls />
           </AreaChart>
         </ResponsiveContainer>
       </div>
@@ -233,7 +233,7 @@ export function TelemetryCharts({
             <XAxis dataKey="distance" tick={AXIS_STYLE} tickFormatter={(v) => `${(v / 1000).toFixed(1)}km`} minTickGap={80} />
             <YAxis width={36} tick={AXIS_STYLE} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} domain={[0, 16000]} />
             <Tooltip content={<TelTip />} />
-            <Area type="monotone" dataKey="rpm" name="RPM" stroke="#ffb700" fill="url(#rpmGrad)" strokeWidth={1.5} dot={false} connectNulls />
+            <Area isAnimationActive={false} type="monotone" dataKey="rpm" name="RPM" stroke="#ffb700" fill="url(#rpmGrad)" strokeWidth={1.5} dot={false} connectNulls />
           </AreaChart>
         </ResponsiveContainer>
       </div>
@@ -247,7 +247,7 @@ export function TelemetryCharts({
             <XAxis dataKey="distance" tick={AXIS_STYLE} tickFormatter={(v) => `${(v / 1000).toFixed(1)}km`} minTickGap={80} />
             <YAxis width={28} tick={AXIS_STYLE} domain={[1, 8]} ticks={[1, 2, 3, 4, 5, 6, 7, 8]} />
             <Tooltip content={<TelTip />} />
-            <Line type="stepAfter" dataKey="n_gear" name="Gear" stroke="#b784ff" strokeWidth={1.5} dot={false} connectNulls />
+            <Line isAnimationActive={false} type="stepAfter" dataKey="n_gear" name="Gear" stroke="#b784ff" strokeWidth={1.5} dot={false} connectNulls />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -272,7 +272,7 @@ export function TelemetryCharts({
               <YAxis width={36} tick={AXIS_STYLE} unit="" />
               <Tooltip content={<TelTip />} />
               <ReferenceLine y={0} stroke="rgba(255,255,255,0.2)" />
-              <Area type="monotone" dataKey="speedDelta" name="Δ Speed (km/h)" stroke="#b784ff" fill="url(#deltaGrad)" strokeWidth={1.5} dot={false} connectNulls />
+              <Area isAnimationActive={false} type="monotone" dataKey="speedDelta" name="Δ Speed (km/h)" stroke="#b784ff" fill="url(#deltaGrad)" strokeWidth={1.5} dot={false} connectNulls />
             </AreaChart>
           </ResponsiveContainer>
         </div>

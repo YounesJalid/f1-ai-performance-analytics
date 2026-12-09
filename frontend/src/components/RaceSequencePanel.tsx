@@ -160,7 +160,7 @@ export function RaceSequencePanel({
                   <ReferenceLine key={l} x={l} stroke="#ffb700" strokeWidth={1.5} strokeDasharray="3 3"
                     label={{ value: 'PIT', fill: '#ffb700', fontSize: 8, position: 'top' }} />
                 ))}
-                <Line type="monotone" dataKey="position" name="Position" stroke={colorMap[driverCode] ?? '#e10600'}
+                <Line isAnimationActive={false} type="monotone" dataKey="position" name="Position" stroke={colorMap[driverCode] ?? '#e10600'}
                   strokeWidth={2.5} dot={false} activeDot={{ r: 4 }} connectNulls />
               </LineChart>
             </ResponsiveContainer>
@@ -181,7 +181,7 @@ export function RaceSequencePanel({
                   <YAxis reversed domain={[1, 20]} width={28} tick={{ fill: '#6b7280', fontSize: 10 }} />
                   <Tooltip content={<SEQ_TOOLTIP />} />
                   {allDrivers.map((drv) => (
-                    <Line
+                    <Line isAnimationActive={false}
                       key={drv}
                       type="monotone"
                       dataKey={drv}
@@ -230,7 +230,7 @@ export function RaceSequencePanel({
                   <ReferenceLine key={l} x={l} stroke="#ffb700" strokeDasharray="3 3"
                     label={{ value: 'PIT', fill: '#ffb700', fontSize: 8, position: 'top' }} />
                 ))}
-                <Area type="monotone" dataKey="gap" name="Gap (s)" stroke="#b784ff"
+                <Area isAnimationActive={false} type="monotone" dataKey="gap" name="Gap (s)" stroke="#b784ff"
                   fill="url(#gapGrad)" strokeWidth={2} dot={false} connectNulls />
               </AreaChart>
             </ResponsiveContainer>
@@ -254,7 +254,7 @@ export function RaceSequencePanel({
                   <ReferenceLine key={l} x={l} stroke="#ffb700" strokeDasharray="3 3"
                     label={{ value: 'PIT', fill: '#ffb700', fontSize: 8, position: 'top' }} />
                 ))}
-                <Line type="monotone" dataKey="lapTime" name="Lap Time (s)" stroke="#00d2ff"
+                <Line isAnimationActive={false} type="monotone" dataKey="lapTime" name="Lap Time (s)" stroke="#00d2ff"
                   strokeWidth={2} dot={false} connectNulls activeDot={{ r: 4 }} />
               </LineChart>
             </ResponsiveContainer>
@@ -300,9 +300,9 @@ export function RaceSequencePanel({
                     <ReferenceLine key={l} x={l} stroke="#ffb700" strokeDasharray="3 3" />
                   ))}
                   <Legend wrapperStyle={{ fontSize: 11, color: '#8b9bb4' }} />
-                  <Line type="monotone" dataKey="s1" name="S1" stroke="#e10600" strokeWidth={1.5} dot={false} connectNulls />
-                  <Line type="monotone" dataKey="s2" name="S2" stroke="#ffb700" strokeWidth={1.5} dot={false} connectNulls />
-                  <Line type="monotone" dataKey="s3" name="S3" stroke="#00d2ff" strokeWidth={1.5} dot={false} connectNulls />
+                  <Line isAnimationActive={false} type="monotone" dataKey="s1" name="S1" stroke="#e10600" strokeWidth={1.5} dot={false} connectNulls />
+                  <Line isAnimationActive={false} type="monotone" dataKey="s2" name="S2" stroke="#ffb700" strokeWidth={1.5} dot={false} connectNulls />
+                  <Line isAnimationActive={false} type="monotone" dataKey="s3" name="S3" stroke="#00d2ff" strokeWidth={1.5} dot={false} connectNulls />
                 </LineChart>
               </ResponsiveContainer>
               <div className="sector-legend">
