@@ -72,7 +72,7 @@ export function PitstopCard({ prediction }: { prediction?: PitStopPrediction }) 
   const isPit = prediction.action === 'PIT_NOW'
   const voiceMsg = isPit
     ? `Box this lap. Pit stop recommended at lap ${prediction.best_pit_stop_lap}. Estimated gain: ${prediction.estimated_performance_gain.toFixed(1)} seconds.`
-    : `Stay out. Tyres are still stable. Next optimal pit window at lap ${prediction.best_pit_stop_lap}.`
+    : `Stay out. Estimated pit window around lap ${prediction.best_pit_stop_lap}.`
   return (
     <div className={`pitstop-card ${isPit ? 'pit-now' : 'stay-out'}`}>
       <div className="pit-action">
@@ -80,11 +80,14 @@ export function PitstopCard({ prediction }: { prediction?: PitStopPrediction }) 
           {isPit ? '🔴 BOX THIS LAP' : '🟢 STAY OUT'}
         </span>
         <SpeakButton text={voiceMsg} />
-        <ConfidenceBar value={prediction.confidence} color={isPit ? '#e10600' : '#00ff88'} />
+        <span className="weather-label">
+          {prediction.pit_next_lap_probability != null ? 'Pit probability (next lap)' : 'Tyre-age rule (no model loaded)'}
+        </span>
+        <ConfidenceBar value={prediction.pit_next_lap_probability ?? prediction.confidence} color={isPit ? '#e10600' : '#00ff88'} />
       </div>
       <div className="pit-metrics">
-        <MetricCard label="Best Lap" value={`Lap ${prediction.best_pit_stop_lap}`} detail="Optimal pit window" />
-        <MetricCard label="Est. Gain" value={`+${prediction.estimated_performance_gain.toFixed(2)}s`} detail="Performance gain" accent="#00d2ff" />
+        <MetricCard label="Pit Lap" value={`Lap ${prediction.best_pit_stop_lap}`} detail="Rule-based estimate" />
+        <MetricCard label="Est. Gain" value={`+${prediction.estimated_performance_gain.toFixed(2)}s`} detail="Rule-based estimate" accent="#00d2ff" />
       </div>
     </div>
   )

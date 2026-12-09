@@ -645,10 +645,10 @@ export default function App() {
           </div>
 
           <div className="pres-predictions">
-            <Panel title="Pit Stop" kicker="AI PREDICTION">
+            <Panel title="Pit Stop" kicker="ML MODEL · NEXT LAP">
               <PitstopCard prediction={predictions.pitstop} />
             </Panel>
-            <Panel title="Tyre Status" kicker="DEGRADATION">
+            <Panel title="Tyre Status" kicker="RULE-BASED SCORE">
               <TyreCard prediction={predictions.tyre} />
             </Panel>
           </div>
@@ -729,7 +729,7 @@ export default function App() {
           ['calendar',   '📅 Calendar'],
           ['comparison', '⚔ Comparison'],
           ['live',       '📡 Live'],
-          ['predictor',  '🤖 Predictor'],
+          ['predictor',  '📊 Pace Ranking'],
           ['strategy',   '🎮 Simulator'],
         ] as const).map(([key, label]) => (
           <button key={key} className={`tab-btn ${activeTab === key ? 'active' : ''}`} onClick={() => setActiveTab(key)}>
@@ -742,7 +742,7 @@ export default function App() {
       <div className="dashboard-grid">
 
         {activeTab === 'biometrics' && (
-          <Panel title="Driver Biometrics & Injury Risk" kicker="AI ANALYSIS · SIMULATED TELEMETRY PROXIES" className="wide" action={
+          <Panel title="Driver Biometrics & Injury Risk" kicker="SIMULATED PROXIES · NOT MEDICAL DATA" className="wide" action={
             <button className="btn-ghost btn-sm" onClick={runAnalysis} disabled={Boolean(loading.prediction) || !payload}>
               {loading.prediction === 'analysis' ? '⟳ Analysing…' : '▶ Run AI Analysis'}
             </button>
@@ -832,20 +832,20 @@ export default function App() {
           <Panel title="Head-to-Head Season Comparison" kicker={`${driverCode} vs ${comparisonDriver || '—'}`} className="wide">
             <DriverComparison data={seasonComparison} driverA={driverCode} driverB={comparisonDriver} />
           </Panel>
-          <Panel title="Pit Stop Strategy" kicker="AI MODEL" action={
+          <Panel title="Pit Stop Strategy" kicker="ML MODEL · NEXT LAP" action={
             <button className="btn-ghost btn-sm" onClick={runAnalysis} disabled={Boolean(loading.prediction) || !payload}>
               {loading.prediction === 'analysis' ? '⟳' : '▶ Run'}
             </button>
           }>
             {loading.prediction === 'analysis' ? <SkeletonBlock /> : <PitstopCard prediction={predictions.pitstop} />}
           </Panel>
-          <Panel title="Tyre Degradation" kicker="AI MODEL">
+          <Panel title="Tyre Degradation" kicker="RULE-BASED SCORE">
             {loading.prediction === 'analysis' ? <SkeletonBlock /> : <TyreCard prediction={predictions.tyre} />}
           </Panel>
-          <Panel title="Fatigue / Overload Risk" kicker="AI MODEL">
+          <Panel title="Fatigue / Overload Risk" kicker="RULE-BASED SCORE">
             {loading.prediction === 'analysis' ? <SkeletonBlock /> : <FatigueCard prediction={predictions.fatigue} />}
           </Panel>
-          <Panel title="Weather Impact" kicker="AI MODEL">
+          <Panel title="Weather Impact" kicker="RULE-BASED SCORE">
             {loading.prediction === 'analysis' ? <SkeletonBlock /> : <WeatherCard prediction={predictions.weather} />}
           </Panel>
           <Panel title="AI Race Engineer Recommendations" kicker="STRATEGY" className="wide">
@@ -862,7 +862,7 @@ export default function App() {
         )}
 
         {activeTab === 'predictor' && (
-          <Panel title="Race Outcome Predictor" kicker="AI · LAP DATA" className="wide">
+          <Panel title="Pace Ranking (post-race)" kicker="FULL-RACE LAP DATA" className="wide">
             {loading.data ? <SkeletonBlock rows={5} /> : <RacePredictor data={racePredictorData} />}
           </Panel>
         )}
@@ -876,7 +876,7 @@ export default function App() {
       </div>
 
       <footer className="app-footer">
-        <span>F1 AI Analytics · FastF1 + Jolpica/Ergast · ML models trained on real lap data</span>
+        <span>F1 AI Analytics · FastF1 + Jolpica/Ergast · Pit stop: ML model trained on real pit entries · Tyres, fatigue, weather: rule-based scores</span>
         <span className="footer-note">Biometrics: simulated. Car GPS in replay: interpolated from lap position data. All FastF1 data is real.</span>
       </footer>
     </div>

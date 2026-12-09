@@ -1,6 +1,8 @@
 import numpy as np
 import pandas as pd
 
+from app.scoring.rules import weather_risk_score
+
 
 COMPOUND_MAP = {"SOFT": 3, "MEDIUM": 2, "HARD": 1, "INTERMEDIATE": 4, "WET": 5, "UNKNOWN": 0}
 
@@ -84,7 +86,7 @@ def weather_features(payload: dict) -> dict[str, float]:
         "track_temp_effect": abs(track_temp - 35) / 25,
         "humidity_effect": max(humidity - 65, 0) / 35,
         "wind_effect": min(wind / 15, 1),
-        "weather_risk_score": min(1.0, rainfall * 0.55 + abs(track_temp - 35) / 60 + wind / 40),
+        "weather_risk_score": weather_risk_score(track_temp, wind, bool(rainfall)),
     }
 
 

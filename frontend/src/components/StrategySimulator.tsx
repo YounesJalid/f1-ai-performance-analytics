@@ -88,15 +88,19 @@ export function StrategySimulator({ basePayload }: Props) {
         <div className="ss-results">
           <div className={`ss-action ${result.pitstop.action}`}>
             {result.pitstop.action === 'PIT_NOW' ? '🔴 PIT NOW' : '🟢 STAY OUT'}
-            <span className="ss-conf">Confidence: {(result.pitstop.confidence * 100).toFixed(0)}%</span>
+            <span className="ss-conf">
+              {result.pitstop.pit_next_lap_probability != null
+                ? `Pit probability (next lap): ${(result.pitstop.pit_next_lap_probability * 100).toFixed(0)}%`
+                : 'Tyre-age rule (no model loaded)'}
+            </span>
           </div>
           <div className="ss-metrics">
             <div className="ss-metric">
-              <span className="ss-metric-label">Best Pit Lap</span>
+              <span className="ss-metric-label">Pit Lap (est.)</span>
               <span className="ss-metric-value">{result.pitstop.best_pit_stop_lap}</span>
             </div>
             <div className="ss-metric">
-              <span className="ss-metric-label">Perf. Gain</span>
+              <span className="ss-metric-label">Perf. Gain (est.)</span>
               <span className="ss-metric-value">+{result.pitstop.estimated_performance_gain.toFixed(2)}s</span>
             </div>
             <div className="ss-metric">

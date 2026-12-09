@@ -16,8 +16,9 @@ Full-stack data & AI application for Formula 1 race analysis: telemetry, lap tim
 
 - **Data pipeline**: collects FastF1 sessions (2023 Bahrain, 2024 and 2025 seasons, races and qualifying), cleans laps and telemetry with pandas/NumPy, builds features and stores them in SQLite (SQLAlchemy).
 - **REST API (FastAPI)**: about 35 endpoints for seasons, sessions, laps, stints, pit stops, weather, gap charts, sector deltas, race trace, replay and telemetry comparison.
-- **Prediction modules (scikit-learn)**: pit-stop decision, tyre degradation level, weather impact, driver overload risk.
-- **AI race engineer**: recommendation engine combining model outputs with strategy rules.
+- **Pit stop model (scikit-learn)**: predicts whether a driver pits on the next lap, trained on real FastF1 pit entries and evaluated by Grand Prix against a tyre-age rule baseline.
+- **Rule-based scores**: tyre degradation level, driver overload proxy and weather risk, computed with transparent, fixed formulas (not machine learning).
+- **Race engineer messages**: recommendation engine combining the pit model with the rule-based scores.
 - **Dashboard (React + TypeScript + Recharts)**: circuit map, telemetry charts (speed, throttle, brake, RPM, gear), tyre strategy, lap heatmap, gap chart, sector delta, historical replay, strategy simulator, driver comparison.
 
 ## Architecture
@@ -25,7 +26,7 @@ Full-stack data & AI application for Formula 1 race analysis: telemetry, lap tim
 ```text
 FastF1 --> collection scripts --> preprocessing & feature engineering --> SQLite
                                               |
-                               scikit-learn models (joblib)
+             pit stop classifier (scikit-learn, joblib) + rule-based scores
                                               |
 React / Recharts dashboard <-- FastAPI (data, telemetry, predictions, recommendations)
 ```
@@ -35,11 +36,12 @@ backend/
   app/
     routes/      data, telemetry, predictions, recommendations, ingestion
     services/    FastF1 ingestion, preprocessing, feature engineering, recommendation engine
-    ml/          training, predictors, model registry
+    ml/          pit stop dataset, training/evaluation, predictors, model registry
+    scoring/     rule-based tyre, overload and weather scores
     telemetry/   playback
     database/    SQLAlchemy models and session
-  scripts/       data collection, DB import, training, evaluation
-  tests/         pytest suite (14 tests)
+  scripts/       data collection, DB import, pit model dataset and training
+  tests/         pytest suite
 frontend/
   src/components/  20+ visualisation components
 docs/            technical report, state of the art, demo scenario, model evaluation
@@ -55,7 +57,8 @@ python -m venv .venv
 pip install -r requirements.txt
 python scripts/collect_fastf1.py --year 2024 --grand-prix Monaco --session R
 python scripts/import_processed_to_db.py
-python scripts/train_models.py --training-frame data/processed/2024_monaco_r/training_frame.csv
+python scripts/build_pit_dataset.py --year 2024   # needs the 2024 races in the FastF1 cache
+python scripts/train_pit_model.py
 uvicorn app.main:app --reload     # API docs: http://127.0.0.1:8000/docs
 
 # Frontend
@@ -76,7 +79,7 @@ pytest -q
 ## Limits (honest scope)
 
 - The **pit stop model** predicts a real event (pit entry on the next lap, FastF1 `PitInTime`), evaluated by Grand Prix on the 2024 season: see `docs/model_evaluation/pit_next_lap_report.md`. Its performance is modest (PR-AUC around 0.13 for a 3 % base rate).
-- Public F1 data has **no ground-truth labels** for tyre degradation level or driver fatigue. Those models are trained on **heuristic labels** derived from their own inputs, so their near-perfect scores in `docs/model_evaluation/evaluation_report.md` are apparent validation, not real predictive performance.
+- Public F1 data has **no ground-truth labels** for tyre degradation level, driver fatigue or weather strategy risk. These are therefore **rule-based scores** with hand-chosen weights (`backend/app/scoring/rules.py`), not trained or validated models.
 - Driver overload risk is a telemetry-based proxy (braking intensity, lap inconsistency, heat, stint length). It is **not** medical injury prediction.
 - This is an internship MVP for analysis and demonstration, not a race-team tool.
 

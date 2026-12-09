@@ -82,18 +82,22 @@ class PitStopPrediction(BaseModel):
     pit_next_lap_probability: float | None = None
     decision_threshold: float | None = None
     model_source: str | None = None
+    # best_pit_stop_lap and estimated_performance_gain are rule-based estimates.
+    estimate_method: str | None = None
 
 
 class CategoryPrediction(BaseModel):
     category: Literal["LOW", "MEDIUM", "HIGH"]
     score: float
     factors: dict[str, float | str | bool]
+    method: str | None = None
 
 
 class WeatherPrediction(BaseModel):
     weather_strategy_risk_score: float
     recommended_tyre_strategy: str
     factors: dict[str, float | str | bool]
+    method: str | None = None
 
 
 class RecommendationOut(BaseModel):

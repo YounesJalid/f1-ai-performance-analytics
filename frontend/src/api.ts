@@ -162,18 +162,24 @@ export type PitStopPrediction = {
   best_pit_stop_lap: number
   estimated_performance_gain: number
   confidence: number
+  pit_next_lap_probability?: number | null
+  decision_threshold?: number | null
+  model_source?: string | null
+  estimate_method?: string | null
 }
 
 export type CategoryPrediction = {
   category: 'LOW' | 'MEDIUM' | 'HIGH'
   score: number
   factors: Record<string, number | string | boolean>
+  method?: string | null
 }
 
 export type WeatherPrediction = {
   weather_strategy_risk_score: number
   recommended_tyre_strategy: string
   factors: Record<string, number | string | boolean>
+  method?: string | null
 }
 
 export type Recommendation = {

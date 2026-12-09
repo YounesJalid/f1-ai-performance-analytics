@@ -1,18 +1,18 @@
 import type { RacePredictorResponse } from '../api'
 
 export function RacePredictor({ data }: { data: RacePredictorResponse | null }) {
-  if (!data?.predictions.length) return <div className="chart-empty">Run AI Analysis to generate race predictions</div>
+  if (!data?.predictions.length) return <div className="chart-empty">No lap data available for this race</div>
 
   const predictions = data.predictions
 
   return (
     <div className="race-predictor-wrap">
       <div className="rp-disclaimer">
-        ⚡ Predicted using lap time averages, best laps &amp; consistency from collected race data
+        📊 Ranked by average lap, best lap &amp; consistency over the whole race: a descriptive comparison, not a forecast
       </div>
       <div className="rp-table">
         <div className="rp-header">
-          <span>Pred</span><span>Driver</span><span>Avg Lap</span><span>Best Lap</span><span>Consistency</span><span>Actual</span>
+          <span>Rank</span><span>Driver</span><span>Avg Lap</span><span>Best Lap</span><span>Consistency</span><span>Actual</span>
         </div>
         {predictions.map(p => {
           const correct = p.predicted_position === p.actual_finish

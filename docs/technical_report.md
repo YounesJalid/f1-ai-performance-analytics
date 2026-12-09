@@ -36,11 +36,11 @@ The system creates features for:
 
 ## Pit Stop Optimization
 
-The pit stop model predicts whether to pit now or stay out, estimates a best pit lap, and returns estimated performance gain. The labels are heuristic because public datasets do not provide ground-truth optimal strategy labels.
+The pit stop model (HistGradientBoosting) predicts whether a driver enters the pit lane on the next lap, using only information known at the end of the current lap. It is trained on real FastF1 pit entries from the 2024 season and evaluated with a GroupKFold split by Grand Prix and a temporal hold-out, against a per-compound tyre-age rule. Results are modest and reported in `docs/model_evaluation/pit_next_lap_report.md`. The suggested pit lap and the estimated performance gain are rule-based estimates, not model outputs.
 
 ## Tyre Degradation Prediction
 
-The tyre model classifies degradation as `LOW`, `MEDIUM`, or `HIGH` using public lap and tyre features. It is designed for dashboard-level strategy support, not as a race-team-grade tyre model.
+The tyre score is a rule-based indicator (not a trained model) that classifies degradation as `LOW`, `MEDIUM`, or `HIGH` from tyre age, compound, speed loss and lap inconsistency. It is designed for dashboard-level strategy support, not as a race-team-grade tyre model.
 
 ## Driver Fatigue and Physical Overload Risk Estimation
 
@@ -61,7 +61,7 @@ Weather risk is estimated from rainfall, track temperature, humidity, and wind. 
 
 ## Recommendation System
 
-The recommendation engine combines ML outputs and rules to produce race engineer messages such as `Box this lap`, `Stay out`, `Push now`, `Reduce pace`, and `Fatigue risk increasing`.
+The recommendation engine combines the pit stop model with the rule-based scores to produce race engineer messages such as `Box this lap`, `Stay out`, `Push now`, `Reduce pace`, and `Fatigue risk increasing`.
 
 ## Database Architecture
 
@@ -101,12 +101,12 @@ Prediction endpoints store history in the database when persistence is available
 - The system does not perform medical-grade injury prediction.
 - Fatigue and overload risk are estimated with public telemetry proxies.
 - Simulated biometric values are demo-only and not real driver measurements.
-- ML labels are heuristic because public F1 datasets do not provide optimal strategy or biometric ground truth.
+- Tyre, overload and weather outputs are rule-based scores: public F1 datasets do not provide ground truth for them.
 
 ## Future Improvements
 
 - Add real biometric data if legally and ethically available.
-- Add train/test splits and cross-validation with larger historical datasets.
+- Extend the pit stop model to more seasons (for example train on 2024, test on 2025).
 - Persist all FastF1 data into SQL tables automatically after collection.
 - Add richer weather forecasts and live timing integration.
 - Add explainability views for feature importance and decision rationale.

@@ -1,6 +1,6 @@
 # Formula 1 AI Performance Optimization Backend
 
-Backend-only MVP for collecting F1 data, processing telemetry, training simple ML models, and serving frontend-ready APIs.
+Backend-only MVP for collecting F1 data, processing telemetry, training a pit stop classifier, computing rule-based scores, and serving frontend-ready APIs.
 
 ## What It Includes
 
@@ -9,7 +9,8 @@ Backend-only MVP for collecting F1 data, processing telemetry, training simple M
 - Optional OpenF1 helper service
 - CSV raw and processed storage under `data/`
 - SQLAlchemy models for races, drivers, laps, telemetry, pitstops, weather, predictions, and recommendations
-- Simple ML models using RandomForest, DecisionTree, and LinearRegression
+- One ML model: next-lap pit stop classifier (HistGradientBoosting), trained on real FastF1 pit entries
+- Rule-based scores for tyre degradation, driver overload and weather risk (`app/scoring/rules.py`)
 - Rule-based AI race engineer recommendations
 - Telemetry frame generation for animated playback
 
@@ -90,28 +91,17 @@ Known limitations:
 - Historical replay uses real lap, timing, tyre, and position data. If exact multi-car GPS is unavailable, replay rows are labeled with `historical_replay_simulated_from_real_data: true`.
 - Public data sources do not provide private biometric data.
 
-## Train Models
+## Models And Scores
 
-```bash
-python scripts/train_models.py --training-frame data/processed/2024_monaco_r/training_frame.csv
-```
+Only the pit stop decision is a trained model. Tyre degradation, driver overload and weather risk
+are rule-based scores defined in `app/scoring/rules.py` (fixed weights and thresholds, no training):
+public F1 data has no ground-truth labels for them.
 
-Models are saved in `data/models/`. If models are missing, the API uses realistic heuristic fallbacks so the frontend can still integrate.
-
-To combine all processed datasets and train on the combined frame:
+To combine all processed datasets into one training frame (used for analysis only):
 
 ```bash
 python scripts/combine_training_frames.py --processed-dir data/processed --output data/processed/combined_training_frame.csv
-python scripts/train_models.py --training-frame data/processed/combined_training_frame.csv
 ```
-
-To evaluate models for the final presentation:
-
-```bash
-python scripts/evaluate_models.py --training-frame data/processed/combined_training_frame.csv
-```
-
-Reports are written to `../docs/model_evaluation/`.
 
 ### Next-lap pit stop classifier
 
@@ -188,12 +178,12 @@ curl "http://localhost:8000/weather?dataset=2024_monaco_r"
 
 ## Notes
 
-This is intentionally simple enough for a university MVP. The ML labels are derived from historical data heuristics because public F1 datasets do not provide direct labels such as driver fatigue or optimal strategy. Those heuristics are isolated in `app/ml/training.py` so they can be replaced with stronger labels later.
+Public F1 datasets do not provide labels such as driver fatigue or tyre degradation level, so those outputs are rule-based scores isolated in `app/scoring/rules.py`. The pit stop classifier is the only model trained on a real target (pit entries); see `../docs/model_evaluation/pit_next_lap_report.md`.
 
 ## Realism And Limitations
 
 - This is not medical-grade injury prediction.
 - Driver fatigue is framed as driver fatigue and physical overload risk estimation.
-- Real F1 biometric data is not public, so the model uses telemetry-derived proxies.
+- Real F1 biometric data is not public, so the overload score uses telemetry-derived proxies.
 - Optional biometric values are simulated for demo purposes only.
 - The project uses historical open F1 data and is designed as a university MVP.

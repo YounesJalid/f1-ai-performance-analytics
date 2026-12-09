@@ -24,7 +24,7 @@ def build_recommendations(payload: dict) -> list[dict]:
         recommendations.append({"message": "Fatigue risk increasing", "priority": "MEDIUM", "type": "FATIGUE", "timing_urgency": "MONITOR", "details": fatigue})
 
     if weather["weather_strategy_risk_score"] > 0.65:
-        recommendations.append({"message": "Rain expected in 3 laps", "priority": "HIGH", "type": "WEATHER", "timing_urgency": "SOON", "details": weather})
+        recommendations.append({"message": "High weather risk: prepare a wet-weather strategy", "priority": "HIGH", "type": "WEATHER", "timing_urgency": "SOON", "details": weather})
 
     return recommendations
 

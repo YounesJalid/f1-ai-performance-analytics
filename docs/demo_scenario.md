@@ -19,11 +19,11 @@ uvicorn app.main:app --reload
 python scripts/collect_fastf1.py --year 2024 --grand-prix Monaco --session R
 ```
 
-3. Combine and train:
+3. Build the pit stop dataset and train the pit stop model (2024 races must be in the FastF1 cache):
 
 ```powershell
-python scripts/combine_training_frames.py --processed-dir data/processed --output data/processed/combined_training_frame.csv
-python scripts/train_models.py --training-frame data/processed/combined_training_frame.csv
+python scripts/build_pit_dataset.py --year 2024
+python scripts/train_pit_model.py
 ```
 
 4. Import processed data into SQLite:
