@@ -10,6 +10,7 @@ from fastapi import APIRouter, HTTPException, Query
 
 from app.config import get_settings
 from app.schemas import DriverOut, LapOut, WeatherOut
+from app.utils.frames import records_without_nan
 
 router = APIRouter(tags=["race data"])
 
@@ -420,8 +421,8 @@ def circuit_map_data(dataset: str = Query(..., description="Processed dataset fo
         }
     try:
         info = session.get_circuit_info()
-        corners = info.corners.where(pd.notna(info.corners), None).to_dict(orient="records")
-        lights = info.marshal_lights.where(pd.notna(info.marshal_lights), None).to_dict(orient="records")
+        corners = records_without_nan(info.corners)
+        lights = records_without_nan(info.marshal_lights)
         return {
             "dataset": dataset,
             "map_available": True,
@@ -471,7 +472,7 @@ def stints(dataset: str = Query(..., description="Processed dataset folder")) ->
     rows = []
     for driver, group in laps.sort_values(["driver_code", "lap_number"]).groupby("driver_code"):
         current = None
-        for row in group.where(pd.notna(group), None).to_dict(orient="records"):
+        for row in records_without_nan(group):
             compound = row.get("compound") or "UNKNOWN"
             lap_number = int(row["lap_number"]) if row.get("lap_number") is not None else None
             if lap_number is None:
@@ -492,7 +493,7 @@ def stints(dataset: str = Query(..., description="Processed dataset folder")) ->
 def pitstops(dataset: str = Query(..., description="Processed dataset folder")) -> dict:
     laps = pd.read_csv(_processed_file(dataset, "laps.csv"))
     rows = []
-    for row in laps.where(pd.notna(laps), None).to_dict(orient="records"):
+    for row in records_without_nan(laps):
         pit_in = pd.notna(row.get("PitInTime")) and row.get("PitInTime") != ""
         pit_out = pd.notna(row.get("PitOutTime")) and row.get("PitOutTime") != ""
         if pit_in or pit_out:
@@ -548,7 +549,7 @@ def _compute_gap_to_leader(rows: list[dict]) -> list[dict]:
 def race_sequence(dataset: str = Query(..., description="Processed dataset folder"), limit: int = Query(2000, ge=1, le=4000)) -> dict:
     laps = pd.read_csv(_processed_file(dataset, "laps.csv")).head(limit)
     rows = []
-    for row in laps.where(pd.notna(laps), None).to_dict(orient="records"):
+    for row in records_without_nan(laps):
         pit_in_value = row.get("PitInTime")
         pit_out_value = row.get("PitOutTime")
         lap_time = row.get("lap_time_seconds")

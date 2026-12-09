@@ -7,6 +7,7 @@ from fastapi import APIRouter, Query
 from app.config import get_settings
 from app.schemas import TelemetryFrame
 from app.telemetry.playback import summarize_telemetry, telemetry_frames
+from app.utils.frames import records_without_nan
 
 router = APIRouter(tags=["telemetry"])
 
@@ -104,7 +105,7 @@ def telemetry(
         if regenerated:
             df = pd.read_csv(path)
     df = df.head(limit)
-    frames = df.where(pd.notna(df), None).to_dict(orient="records")
+    frames = records_without_nan(df)
     parsed_frames = [TelemetryFrame(**frame).model_dump() for frame in frames]
 
     # Enrich response with lap metadata from laps.csv
