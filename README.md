@@ -74,6 +74,24 @@ Only 2024 races are available: the 2025 races cannot be loaded from the offline 
 
 ![Replay with pit probability](docs/screenshots/replay-pit-probability.png)
 
+### OpenF1 as a data source (validated on past races, not live)
+
+`app/ml/openf1_adapter.py` converts data from the free [OpenF1](https://openf1.org) API into FastF1-style
+laps, so the pit features go through the same code. `scripts/compare_openf1_features.py` compares them with
+the FastF1-built features on three 2024 races, with thresholds fixed before the comparison
+([report](docs/model_evaluation/openf1_feature_parity.md)):
+
+| Race | Rows matched | Pit stops (FastF1 / OpenF1) | Model scores, Spearman | Result |
+|---|---|---|---|---|
+| Bahrain | 1066 / 1066 | 42 / 42 | 0.997 | pass |
+| Saudi Arabia (safety car) | 862 / 862 | 19 / 19 | 0.996 | pass |
+| Canada (rain, safety cars) | 1207 / 1207 | 42 / 42 | 0.987 | fail: `gap_behind` 0.929 < 0.95 |
+
+Canada fails because OpenF1 has no lap end time for a car's last lap before retiring, which distorts the gap
+of the car ahead of it on two laps. The comparison also found two conversion errors (lap 1 time, stints
+starting on the in-lap), fixed before the final run. Live use is **not** validated: during a session OpenF1
+data arrives with delays and can be revised, which this comparison does not test.
+
 ## Screenshots
 
 Fastest-lap telemetry with the circuit map (2024 Bahrain GP, Albon; real FastF1 car data):
@@ -142,9 +160,10 @@ A `Dockerfile` and `docker-compose.yml` are provided for the backend.
 
 ```bash
 cd backend
-pytest -q            # 63 tests: data pipeline, pit dataset (label alignment, no future data),
+pytest -q            # 89 tests: data pipeline, pit dataset (label alignment, no future data),
                      # grouped evaluation, out-of-fold replay scores (no race scored by a model that saw it),
-                     # rule-based scores, API routes. No network or FastF1 cache needed.
+                     # OpenF1 client and adapter (recorded OpenF1 responses), rule-based scores, API routes.
+                     # No network or FastF1 cache needed.
 cd ../frontend
 npm run build        # TypeScript check + production build
 ```
