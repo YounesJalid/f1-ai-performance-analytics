@@ -8,6 +8,8 @@ feature code. Known differences (documented in the parity report):
 - ``Time`` is the lap end (``date_start + lap_duration``) measured from the
   session start; only differences between times are used by the features.
 - ``LapTime`` is left empty on lap 1, as in FastF1 (standing start).
+- Stints start on the out-lap, as in FastF1, even when OpenF1 starts them
+  on the in-lap (seen in some sessions).
 - ``FreshTyre`` is not published by OpenF1: approximated by
   ``tyre_age_at_start == 0``.
 - ``TrackStatus`` is rebuilt from race control messages: "4" while a safety
@@ -50,6 +52,26 @@ def _neutral_periods(race_control: pd.DataFrame, leader_lap_ends: pd.Series) -> 
     return periods
 
 
+def _normalized_stints(stints: pd.DataFrame, pit_keys: set, last_lap: int) -> list[dict]:
+    """Stints with FastF1 boundaries: a new stint starts on the out-lap.
+
+    OpenF1 usually starts a stint on the lap after the pit entry, but some
+    sessions (e.g. 2024 Canada) start it on the in-lap itself. The in-lap is
+    driven on the old tyres, so such a stint is moved one lap later and the
+    previous stint extended to the in-lap. Open stints run to the last lap.
+    """
+    rows = sorted(stints.to_dict(orient="records"), key=lambda r: (r["driver_number"], r["stint_number"]))
+    for i, stint in enumerate(rows):
+        stint["lap_end"] = last_lap if pd.isna(stint.get("lap_end")) else stint["lap_end"]
+        starts_on_in_lap = stint["stint_number"] > 1 and (stint["driver_number"], stint["lap_start"]) in pit_keys
+        if starts_on_in_lap:
+            stint["lap_start"] += 1
+            previous = rows[i - 1] if i > 0 and rows[i - 1]["driver_number"] == stint["driver_number"] else None
+            if previous is not None:
+                previous["lap_end"] = max(previous["lap_end"], stint["lap_start"] - 1)
+    return rows
+
+
 def to_fastf1_laps(
     laps: pd.DataFrame,
     stints: pd.DataFrame,
@@ -88,9 +110,8 @@ def to_fastf1_laps(
 
     # Tyres from the stint covering each lap.
     out["Compound"], out["TyreLife"], out["FreshTyre"], out["Stint"] = None, np.nan, None, np.nan
-    for stint in stints.to_dict(orient="records"):
-        lap_end = df["lap_number"].max() if pd.isna(stint.get("lap_end")) else stint["lap_end"]  # open stint
-        mask = (df["driver_number"] == stint["driver_number"]) & df["lap_number"].between(stint["lap_start"], lap_end)
+    for stint in _normalized_stints(stints, pit_keys, df["lap_number"].max()):
+        mask = (df["driver_number"] == stint["driver_number"]) & df["lap_number"].between(stint["lap_start"], stint["lap_end"])
         age_at_start = None if pd.isna(stint.get("tyre_age_at_start")) else stint["tyre_age_at_start"]
         out.loc[mask, "Compound"] = str(stint.get("compound") or "UNKNOWN").upper()
         out.loc[mask, "Stint"] = float(stint["stint_number"])

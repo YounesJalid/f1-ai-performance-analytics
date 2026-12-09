@@ -89,3 +89,12 @@ def test_weather_time_and_rainfall() -> None:
     assert out["Time"].tolist() == [pd.Timedelta(seconds=60), pd.Timedelta(seconds=120)]
     assert out["Rainfall"].tolist() == [False, True]
     assert out["TrackTemp"].tolist() == [31.5, 30.0]
+
+
+def test_stint_starting_on_the_in_lap_is_moved_to_the_out_lap() -> None:
+    laps, stints, pits, positions, rc, drivers = _inputs()
+    stints.loc[1, "lap_start"] = 2  # OpenF1 sometimes starts the new stint on the in-lap
+    stints.loc[0, "lap_end"] = 1
+    out = to_fastf1_laps(laps, stints, pits, positions, rc, drivers, session_start=START)
+    assert (_lap(out, "VER", 2)["Compound"], _lap(out, "VER", 2)["Stint"], _lap(out, "VER", 2)["TyreLife"]) == ("SOFT", 1, 5)
+    assert (_lap(out, "VER", 3)["Compound"], _lap(out, "VER", 3)["TyreLife"]) == ("HARD", 1)
