@@ -1,26 +1,17 @@
 import numpy as np
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeClassifier
 
 from app.ml.model_registry import load_model
+from app.ml.pit_dataset import features_from_payload
+from app.ml.pit_model import MODEL_NAME as PIT_MODEL_NAME
 from app.services.biometrics import simulate_biometrics
 from app.services.feature_engineering import fatigue_features, pitstop_features, tyre_features, weather_features
 
-
-PIT_FEATURES = [
-    "tyre_age",
-    "lap_time_delta",
-    "average_sector_time",
-    "tyre_compound_encoded",
-    "track_temperature",
-    "air_temperature",
-    "weather_condition",
-    "gap_to_driver_ahead",
-    "gap_to_driver_behind",
-    "tyre_performance_drop",
-]
+# Per-compound tyre-age thresholds of the rule baseline, as fitted on the 2024
+# season by scripts/train_pit_model.py. Used only when no trained model exists.
+PIT_RULE_FALLBACK_THRESHOLDS = {"SOFT": 14, "MEDIUM": 25, "HARD": 19, "WET": 24, "OTHER": 24}
 
 FATIGUE_FEATURES = [
     "race_duration",
@@ -46,25 +37,39 @@ def _feature_order(model: object, fallback: list[str]) -> list[str]:
 
 
 def predict_pitstop(payload: dict) -> dict:
+    """Pit-on-next-lap decision from the classifier trained on real FastF1 pit entries.
+
+    Without a trained model (fresh clone), falls back to the tyre-age rule
+    baseline. The performance gain is a rule-based estimate, not a model output.
+    """
     features = pitstop_features(payload)
-    classifier = load_model("pitstop_classifier")
-    regressor = load_model("pitstop_gain_regressor")
-    x = _row(features, PIT_FEATURES)
-    if classifier is None:
-        risk = features["tyre_performance_drop"] + max(features["tyre_age"] - 16, 0) * 0.08
-        pit_now = risk > 1.8 or bool(payload.get("rainfall", False))
-        confidence = min(0.95, 0.55 + abs(risk - 1.8) / 5)
-    else:
-        pit_now = bool(classifier.predict(x)[0])
-        confidence = float(np.max(classifier.predict_proba(x))) if hasattr(classifier, "predict_proba") else 0.75
-    gain = float(regressor.predict(x)[0]) if regressor is not None else round(max(features["tyre_performance_drop"] * 1.6, 0.2), 2)
     current_lap = int(payload.get("current_lap", 1))
-    best_lap = current_lap if pit_now else current_lap + max(1, int(6 - min(features["tyre_age"] / 5, 5)))
+    bundle = load_model(PIT_MODEL_NAME)
+    if isinstance(bundle, dict) and "model" in bundle:
+        x = pd.DataFrame([features_from_payload(payload)])[bundle["features"]]
+        probability = float(bundle["model"].predict_proba(x)[0, 1])
+        threshold = float(bundle["threshold"])
+        pit_now = probability >= threshold
+        confidence = probability if pit_now else 1 - probability
+        source = PIT_MODEL_NAME
+    else:
+        compound = str(payload.get("tyre_compound", "UNKNOWN")).upper()
+        compound = "WET" if compound == "INTERMEDIATE" else compound
+        threshold = float(PIT_RULE_FALLBACK_THRESHOLDS.get(compound, PIT_RULE_FALLBACK_THRESHOLDS["OTHER"]))
+        pit_now = features["tyre_age"] >= threshold
+        probability = None
+        confidence = 0.5
+        source = "tyre_age_rule_fallback"
+    gain = round(max(features["tyre_performance_drop"] * 1.6, 0.2), 2)
+    best_lap = current_lap + 1 if pit_now else current_lap + max(1, int(6 - min(features["tyre_age"] / 5, 5)))
     return {
         "action": "PIT_NOW" if pit_now else "STAY_OUT",
         "best_pit_stop_lap": best_lap,
-        "estimated_performance_gain": round(gain, 2),
+        "estimated_performance_gain": gain,
         "confidence": round(confidence, 2),
+        "pit_next_lap_probability": None if probability is None else round(probability, 3),
+        "decision_threshold": round(threshold, 3),
+        "model_source": source,
     }
 
 
@@ -122,8 +127,6 @@ def predict_weather(payload: dict) -> dict:
 
 def baseline_models() -> dict:
     return {
-        "pitstop_classifier": RandomForestClassifier(n_estimators=80, random_state=42),
-        "pitstop_gain_regressor": RandomForestRegressor(n_estimators=80, random_state=42),
         "tyre_degradation_classifier": DecisionTreeClassifier(max_depth=5, random_state=42),
         "fatigue_classifier": DecisionTreeClassifier(max_depth=4, random_state=42),
         "weather_strategy_regressor": LinearRegression(),

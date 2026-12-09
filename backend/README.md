@@ -113,6 +113,20 @@ python scripts/evaluate_models.py --training-frame data/processed/combined_train
 
 Reports are written to `../docs/model_evaluation/`.
 
+### Next-lap pit stop classifier
+
+Trained on real pit entries from raw FastF1 race laps (local cache, read offline), evaluated by Grand Prix:
+
+```bash
+python scripts/build_pit_dataset.py --year 2024
+python scripts/train_pit_model.py
+```
+
+This writes `data/processed/pit_next_lap_2024.csv`, the model `data/models/pit_next_lap_classifier.joblib`
+and the report `../docs/model_evaluation/pit_next_lap_report.md`. Without the model file, `/pitstop-prediction`
+falls back to a per-compound tyre-age rule. Optional request fields `total_laps`, `position`, `stint`,
+`fresh_tyre`, `used_two_dry_compounds` and `safety_car` give the model more context.
+
 ## Import Processed Data To Database
 
 ```bash

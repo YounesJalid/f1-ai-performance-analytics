@@ -1,0 +1,895 @@
+{
+  "task": "Predict whether a driver enters the pit lane at the end of the next lap (lap n+1), using data known at the end of lap n.",
+  "dataset": {
+    "source": "FastF1 raw race laps (local cache), not outlier-filtered",
+    "races": 24,
+    "rows": 25283,
+    "positives": 749,
+    "prevalence": 0.029624648973618637,
+    "features": [
+      "tyre_age",
+      "compound_soft",
+      "compound_medium",
+      "compound_hard",
+      "compound_wet",
+      "fresh_tyre",
+      "stint",
+      "used_two_dry_compounds",
+      "lap_number",
+      "laps_remaining",
+      "race_progress",
+      "position",
+      "gap_ahead",
+      "gap_behind",
+      "lap_delta_stint_best",
+      "lap_delta_prev3",
+      "lap_delta_field",
+      "neutralized",
+      "track_temperature",
+      "rainfall"
+    ]
+  },
+  "grouped_cv_5_folds_by_grand_prix": {
+    "tyre_age_rule": {
+      "pooled": {
+        "rows": 25283,
+        "positives": 749,
+        "prevalence": 0.029624648973618637,
+        "pr_auc": 0.03813689973456186,
+        "roc_auc": 0.6007341056247056,
+        "precision": 0.0427807486631016,
+        "recall": 0.38451268357810414,
+        "f1": 0.07699505413714744,
+        "confusion_matrix": [
+          [
+            18090,
+            6444
+          ],
+          [
+            461,
+            288
+          ]
+        ]
+      },
+      "pr_auc_mean_over_folds": 0.043963597940675433,
+      "pr_auc_std_over_folds": 0.008594764379158328,
+      "folds": [
+        {
+          "rows": 5235,
+          "positives": 155,
+          "prevalence": 0.029608404966571154,
+          "pr_auc": 0.05216344323543125,
+          "roc_auc": 0.6248933197866395,
+          "precision": 0.056532663316582916,
+          "recall": 0.5806451612903226,
+          "f1": 0.10303377218088151,
+          "confusion_matrix": [
+            [
+              3578,
+              1502
+            ],
+            [
+              65,
+              90
+            ]
+          ],
+          "threshold": 0.0,
+          "test_races": [
+            "2024_12_british_grand_prix",
+            "2024_15_dutch_grand_prix",
+            "2024_19_united_states_grand_prix",
+            "2024_21_sao_paulo_grand_prix",
+            "2024_23_qatar_grand_prix"
+          ]
+        },
+        {
+          "rows": 4399,
+          "positives": 136,
+          "prevalence": 0.030916117299386224,
+          "pr_auc": 0.04241342366122909,
+          "roc_auc": 0.6135204081632653,
+          "precision": 0.043668122270742356,
+          "recall": 0.36764705882352944,
+          "f1": 0.078064012490242,
+          "confusion_matrix": [
+            [
+              3168,
+              1095
+            ],
+            [
+              86,
+              50
+            ]
+          ],
+          "threshold": 0.0,
+          "test_races": [
+            "2024_05_chinese_grand_prix",
+            "2024_11_austrian_grand_prix",
+            "2024_16_italian_grand_prix",
+            "2024_18_singapore_grand_prix"
+          ]
+        },
+        {
+          "rows": 5227,
+          "positives": 159,
+          "prevalence": 0.030418978381480773,
+          "pr_auc": 0.05553036236259573,
+          "roc_auc": 0.6127434190605252,
+          "precision": 0.04768211920529802,
+          "recall": 0.4528301886792453,
+          "f1": 0.08627920910724984,
+          "confusion_matrix": [
+            [
+              3630,
+              1438
+            ],
+            [
+              87,
+              72
+            ]
+          ],
+          "threshold": 0.0,
+          "test_races": [
+            "2024_03_australian_grand_prix",
+            "2024_04_japanese_grand_prix",
+            "2024_13_hungarian_grand_prix",
+            "2024_20_mexico_city_grand_prix",
+            "2024_24_abu_dhabi_grand_prix"
+          ]
+        },
+        {
+          "rows": 5240,
+          "positives": 153,
+          "prevalence": 0.02919847328244275,
+          "pr_auc": 0.03486135098736204,
+          "roc_auc": 0.5777716105772629,
+          "precision": 0.040474528960223306,
+          "recall": 0.3790849673202614,
+          "f1": 0.07313997477931904,
+          "confusion_matrix": [
+            [
+              3712,
+              1375
+            ],
+            [
+              95,
+              58
+            ]
+          ],
+          "threshold": 0.0,
+          "test_races": [
+            "2024_02_saudi_arabian_grand_prix",
+            "2024_06_miami_grand_prix",
+            "2024_07_emilia_romagna_grand_prix",
+            "2024_10_spanish_grand_prix",
+            "2024_22_las_vegas_grand_prix"
+          ]
+        },
+        {
+          "rows": 5182,
+          "positives": 146,
+          "prevalence": 0.028174450019297567,
+          "pr_auc": 0.03484940945675906,
+          "roc_auc": 0.6211707214902021,
+          "precision": 0.017110266159695818,
+          "recall": 0.1232876712328767,
+          "f1": 0.03005008347245409,
+          "confusion_matrix": [
+            [
+              4002,
+              1034
+            ],
+            [
+              128,
+              18
+            ]
+          ],
+          "threshold": 0.0,
+          "test_races": [
+            "2024_01_bahrain_grand_prix",
+            "2024_08_monaco_grand_prix",
+            "2024_09_canadian_grand_prix",
+            "2024_14_belgian_grand_prix",
+            "2024_17_azerbaijan_grand_prix"
+          ]
+        }
+      ],
+      "recall_green_next_lap": {
+        "positives": 626,
+        "recall": 0.4009584664536741
+      },
+      "recall_neutralized_next_lap": {
+        "positives": 123,
+        "recall": 0.3008130081300813
+      }
+    },
+    "logistic_regression": {
+      "pooled": {
+        "rows": 25283,
+        "positives": 749,
+        "prevalence": 0.029624648973618637,
+        "pr_auc": 0.08013606387086256,
+        "roc_auc": 0.7500697378303813,
+        "precision": 0.10441176470588236,
+        "recall": 0.28437917222963954,
+        "f1": 0.15274291860882036,
+        "confusion_matrix": [
+          [
+            22707,
+            1827
+          ],
+          [
+            536,
+            213
+          ]
+        ]
+      },
+      "pr_auc_mean_over_folds": 0.10612510887359665,
+      "pr_auc_std_over_folds": 0.04040690261591285,
+      "folds": [
+        {
+          "rows": 5235,
+          "positives": 155,
+          "prevalence": 0.029608404966571154,
+          "pr_auc": 0.07938615588923757,
+          "roc_auc": 0.6540932181864363,
+          "precision": 0.11224489795918367,
+          "recall": 0.2838709677419355,
+          "f1": 0.16087751371115175,
+          "confusion_matrix": [
+            [
+              4732,
+              348
+            ],
+            [
+              111,
+              44
+            ]
+          ],
+          "threshold": 0.7433676218094912,
+          "test_races": [
+            "2024_12_british_grand_prix",
+            "2024_15_dutch_grand_prix",
+            "2024_19_united_states_grand_prix",
+            "2024_21_sao_paulo_grand_prix",
+            "2024_23_qatar_grand_prix"
+          ]
+        },
+        {
+          "rows": 4399,
+          "positives": 136,
+          "prevalence": 0.030916117299386224,
+          "pr_auc": 0.17113150334066582,
+          "roc_auc": 0.8147569372576616,
+          "precision": 0.19607843137254902,
+          "recall": 0.29411764705882354,
+          "f1": 0.23529411764705882,
+          "confusion_matrix": [
+            [
+              4099,
+              164
+            ],
+            [
+              96,
+              40
+            ]
+          ],
+          "threshold": 0.738466087172877,
+          "test_races": [
+            "2024_05_chinese_grand_prix",
+            "2024_11_austrian_grand_prix",
+            "2024_16_italian_grand_prix",
+            "2024_18_singapore_grand_prix"
+          ]
+        },
+        {
+          "rows": 5227,
+          "positives": 159,
+          "prevalence": 0.030418978381480773,
+          "pr_auc": 0.10695108827298258,
+          "roc_auc": 0.820548713595727,
+          "precision": 0.11320754716981132,
+          "recall": 0.11320754716981132,
+          "f1": 0.11320754716981132,
+          "confusion_matrix": [
+            [
+              4927,
+              141
+            ],
+            [
+              141,
+              18
+            ]
+          ],
+          "threshold": 0.7893823356240021,
+          "test_races": [
+            "2024_03_australian_grand_prix",
+            "2024_04_japanese_grand_prix",
+            "2024_13_hungarian_grand_prix",
+            "2024_20_mexico_city_grand_prix",
+            "2024_24_abu_dhabi_grand_prix"
+          ]
+        },
+        {
+          "rows": 5240,
+          "positives": 153,
+          "prevalence": 0.02919847328244275,
+          "pr_auc": 0.12163518056276423,
+          "roc_auc": 0.8031609472306058,
+          "precision": 0.11956521739130435,
+          "recall": 0.43137254901960786,
+          "f1": 0.18723404255319148,
+          "confusion_matrix": [
+            [
+              4601,
+              486
+            ],
+            [
+              87,
+              66
+            ]
+          ],
+          "threshold": 0.7020618241619151,
+          "test_races": [
+            "2024_02_saudi_arabian_grand_prix",
+            "2024_06_miami_grand_prix",
+            "2024_07_emilia_romagna_grand_prix",
+            "2024_10_spanish_grand_prix",
+            "2024_22_las_vegas_grand_prix"
+          ]
+        },
+        {
+          "rows": 5182,
+          "positives": 146,
+          "prevalence": 0.028174450019297567,
+          "pr_auc": 0.05152161630233314,
+          "roc_auc": 0.7063730183772726,
+          "precision": 0.061391541609822645,
+          "recall": 0.3082191780821918,
+          "f1": 0.10238907849829351,
+          "confusion_matrix": [
+            [
+              4348,
+              688
+            ],
+            [
+              101,
+              45
+            ]
+          ],
+          "threshold": 0.7622772549793848,
+          "test_races": [
+            "2024_01_bahrain_grand_prix",
+            "2024_08_monaco_grand_prix",
+            "2024_09_canadian_grand_prix",
+            "2024_14_belgian_grand_prix",
+            "2024_17_azerbaijan_grand_prix"
+          ]
+        }
+      ],
+      "recall_green_next_lap": {
+        "positives": 626,
+        "recall": 0.3019169329073482
+      },
+      "recall_neutralized_next_lap": {
+        "positives": 123,
+        "recall": 0.1951219512195122
+      }
+    },
+    "hist_gradient_boosting": {
+      "pooled": {
+        "rows": 25283,
+        "positives": 749,
+        "prevalence": 0.029624648973618637,
+        "pr_auc": 0.13030608380637554,
+        "roc_auc": 0.8076271745387426,
+        "precision": 0.1276595744680851,
+        "recall": 0.3364485981308411,
+        "f1": 0.18508997429305912,
+        "confusion_matrix": [
+          [
+            22812,
+            1722
+          ],
+          [
+            497,
+            252
+          ]
+        ],
+        "brier": 0.0288480968648385
+      },
+      "pr_auc_mean_over_folds": 0.1474054293869494,
+      "pr_auc_std_over_folds": 0.03294865049917453,
+      "folds": [
+        {
+          "rows": 5235,
+          "positives": 155,
+          "prevalence": 0.029608404966571154,
+          "pr_auc": 0.11269444590585351,
+          "roc_auc": 0.7608597917195835,
+          "precision": 0.09064327485380116,
+          "recall": 0.4,
+          "f1": 0.14779499404052443,
+          "confusion_matrix": [
+            [
+              4458,
+              622
+            ],
+            [
+              93,
+              62
+            ]
+          ],
+          "brier": 0.030011342880623817,
+          "threshold": 0.1017882644386123,
+          "test_races": [
+            "2024_12_british_grand_prix",
+            "2024_15_dutch_grand_prix",
+            "2024_19_united_states_grand_prix",
+            "2024_21_sao_paulo_grand_prix",
+            "2024_23_qatar_grand_prix"
+          ]
+        },
+        {
+          "rows": 4399,
+          "positives": 136,
+          "prevalence": 0.030916117299386224,
+          "pr_auc": 0.16543723213166214,
+          "roc_auc": 0.8513284624194506,
+          "precision": 0.20118343195266272,
+          "recall": 0.25,
+          "f1": 0.22295081967213115,
+          "confusion_matrix": [
+            [
+              4128,
+              135
+            ],
+            [
+              102,
+              34
+            ]
+          ],
+          "brier": 0.028935051799078276,
+          "threshold": 0.16766438549943713,
+          "test_races": [
+            "2024_05_chinese_grand_prix",
+            "2024_11_austrian_grand_prix",
+            "2024_16_italian_grand_prix",
+            "2024_18_singapore_grand_prix"
+          ]
+        },
+        {
+          "rows": 5227,
+          "positives": 159,
+          "prevalence": 0.030418978381480773,
+          "pr_auc": 0.1883173987737967,
+          "roc_auc": 0.8283985594654832,
+          "precision": 0.25,
+          "recall": 0.20754716981132076,
+          "f1": 0.2268041237113402,
+          "confusion_matrix": [
+            [
+              4969,
+              99
+            ],
+            [
+              126,
+              33
+            ]
+          ],
+          "brier": 0.0274282957364449,
+          "threshold": 0.1376945937853177,
+          "test_races": [
+            "2024_03_australian_grand_prix",
+            "2024_04_japanese_grand_prix",
+            "2024_13_hungarian_grand_prix",
+            "2024_20_mexico_city_grand_prix",
+            "2024_24_abu_dhabi_grand_prix"
+          ]
+        },
+        {
+          "rows": 5240,
+          "positives": 153,
+          "prevalence": 0.02919847328244275,
+          "pr_auc": 0.16635884598916964,
+          "roc_auc": 0.8293998157548848,
+          "precision": 0.13793103448275862,
+          "recall": 0.5751633986928104,
+          "f1": 0.2225031605562579,
+          "confusion_matrix": [
+            [
+              4537,
+              550
+            ],
+            [
+              65,
+              88
+            ]
+          ],
+          "brier": 0.02915435922342674,
+          "threshold": 0.10657252585605008,
+          "test_races": [
+            "2024_02_saudi_arabian_grand_prix",
+            "2024_06_miami_grand_prix",
+            "2024_07_emilia_romagna_grand_prix",
+            "2024_10_spanish_grand_prix",
+            "2024_22_las_vegas_grand_prix"
+          ]
+        },
+        {
+          "rows": 5182,
+          "positives": 146,
+          "prevalence": 0.028174450019297567,
+          "pr_auc": 0.10421922413426506,
+          "roc_auc": 0.7976065479234444,
+          "precision": 0.09971509971509972,
+          "recall": 0.23972602739726026,
+          "f1": 0.14084507042253522,
+          "confusion_matrix": [
+            [
+              4720,
+              316
+            ],
+            [
+              111,
+              35
+            ]
+          ],
+          "brier": 0.028721577777759022,
+          "threshold": 0.127707152816017,
+          "test_races": [
+            "2024_01_bahrain_grand_prix",
+            "2024_08_monaco_grand_prix",
+            "2024_09_canadian_grand_prix",
+            "2024_14_belgian_grand_prix",
+            "2024_17_azerbaijan_grand_prix"
+          ]
+        }
+      ],
+      "recall_green_next_lap": {
+        "positives": 626,
+        "recall": 0.35303514376996803
+      },
+      "recall_neutralized_next_lap": {
+        "positives": 123,
+        "recall": 0.25203252032520324
+      }
+    }
+  },
+  "temporal_holdout": {
+    "tyre_age_rule": {
+      "pooled": {
+        "rows": 5995,
+        "positives": 169,
+        "prevalence": 0.028190158465387822,
+        "pr_auc": 0.05643478593871908,
+        "roc_auc": 0.6260961370879774,
+        "precision": 0.055103318722604884,
+        "recall": 0.5207100591715976,
+        "f1": 0.09966024915062288,
+        "confusion_matrix": [
+          [
+            4317,
+            1509
+          ],
+          [
+            81,
+            88
+          ]
+        ]
+      },
+      "pr_auc_mean_over_folds": 0.05643478593871908,
+      "pr_auc_std_over_folds": 0.0,
+      "folds": [
+        {
+          "rows": 5995,
+          "positives": 169,
+          "prevalence": 0.028190158465387822,
+          "pr_auc": 0.05643478593871908,
+          "roc_auc": 0.6260961370879774,
+          "precision": 0.055103318722604884,
+          "recall": 0.5207100591715976,
+          "f1": 0.09966024915062288,
+          "confusion_matrix": [
+            [
+              4317,
+              1509
+            ],
+            [
+              81,
+              88
+            ]
+          ],
+          "threshold": 0.0,
+          "test_races": [
+            "2024_19_united_states_grand_prix",
+            "2024_20_mexico_city_grand_prix",
+            "2024_21_sao_paulo_grand_prix",
+            "2024_22_las_vegas_grand_prix",
+            "2024_23_qatar_grand_prix",
+            "2024_24_abu_dhabi_grand_prix"
+          ]
+        }
+      ],
+      "recall_green_next_lap": {
+        "positives": 119,
+        "recall": 0.5210084033613446
+      },
+      "recall_neutralized_next_lap": {
+        "positives": 50,
+        "recall": 0.52
+      }
+    },
+    "logistic_regression": {
+      "pooled": {
+        "rows": 5995,
+        "positives": 169,
+        "prevalence": 0.028190158465387822,
+        "pr_auc": 0.1333755155321251,
+        "roc_auc": 0.7984834358121216,
+        "precision": 0.18543046357615894,
+        "recall": 0.33136094674556216,
+        "f1": 0.23779193205944799,
+        "confusion_matrix": [
+          [
+            5580,
+            246
+          ],
+          [
+            113,
+            56
+          ]
+        ]
+      },
+      "pr_auc_mean_over_folds": 0.1333755155321251,
+      "pr_auc_std_over_folds": 0.0,
+      "folds": [
+        {
+          "rows": 5995,
+          "positives": 169,
+          "prevalence": 0.028190158465387822,
+          "pr_auc": 0.1333755155321251,
+          "roc_auc": 0.7984834358121216,
+          "precision": 0.18543046357615894,
+          "recall": 0.33136094674556216,
+          "f1": 0.23779193205944799,
+          "confusion_matrix": [
+            [
+              5580,
+              246
+            ],
+            [
+              113,
+              56
+            ]
+          ],
+          "threshold": 0.7861962009323018,
+          "test_races": [
+            "2024_19_united_states_grand_prix",
+            "2024_20_mexico_city_grand_prix",
+            "2024_21_sao_paulo_grand_prix",
+            "2024_22_las_vegas_grand_prix",
+            "2024_23_qatar_grand_prix",
+            "2024_24_abu_dhabi_grand_prix"
+          ]
+        }
+      ],
+      "recall_green_next_lap": {
+        "positives": 119,
+        "recall": 0.31932773109243695
+      },
+      "recall_neutralized_next_lap": {
+        "positives": 50,
+        "recall": 0.36
+      }
+    },
+    "hist_gradient_boosting": {
+      "pooled": {
+        "rows": 5995,
+        "positives": 169,
+        "prevalence": 0.028190158465387822,
+        "pr_auc": 0.12462141302740581,
+        "roc_auc": 0.8023185191053369,
+        "precision": 0.11432706222865413,
+        "recall": 0.46745562130177515,
+        "f1": 0.18372093023255814,
+        "confusion_matrix": [
+          [
+            5214,
+            612
+          ],
+          [
+            90,
+            79
+          ]
+        ],
+        "brier": 0.028819373650737733
+      },
+      "pr_auc_mean_over_folds": 0.12462141302740581,
+      "pr_auc_std_over_folds": 0.0,
+      "folds": [
+        {
+          "rows": 5995,
+          "positives": 169,
+          "prevalence": 0.028190158465387822,
+          "pr_auc": 0.12462141302740581,
+          "roc_auc": 0.8023185191053369,
+          "precision": 0.11432706222865413,
+          "recall": 0.46745562130177515,
+          "f1": 0.18372093023255814,
+          "confusion_matrix": [
+            [
+              5214,
+              612
+            ],
+            [
+              90,
+              79
+            ]
+          ],
+          "brier": 0.028819373650737733,
+          "threshold": 0.10197110607076228,
+          "test_races": [
+            "2024_19_united_states_grand_prix",
+            "2024_20_mexico_city_grand_prix",
+            "2024_21_sao_paulo_grand_prix",
+            "2024_22_las_vegas_grand_prix",
+            "2024_23_qatar_grand_prix",
+            "2024_24_abu_dhabi_grand_prix"
+          ]
+        }
+      ],
+      "recall_green_next_lap": {
+        "positives": 119,
+        "recall": 0.48739495798319327
+      },
+      "recall_neutralized_next_lap": {
+        "positives": 50,
+        "recall": 0.42
+      }
+    },
+    "train_races": [
+      "2024_01_bahrain_grand_prix",
+      "2024_02_saudi_arabian_grand_prix",
+      "2024_03_australian_grand_prix",
+      "2024_04_japanese_grand_prix",
+      "2024_05_chinese_grand_prix",
+      "2024_06_miami_grand_prix",
+      "2024_07_emilia_romagna_grand_prix",
+      "2024_08_monaco_grand_prix",
+      "2024_09_canadian_grand_prix",
+      "2024_10_spanish_grand_prix",
+      "2024_11_austrian_grand_prix",
+      "2024_12_british_grand_prix",
+      "2024_13_hungarian_grand_prix",
+      "2024_14_belgian_grand_prix",
+      "2024_15_dutch_grand_prix",
+      "2024_16_italian_grand_prix",
+      "2024_17_azerbaijan_grand_prix",
+      "2024_18_singapore_grand_prix"
+    ],
+    "test_races": [
+      "2024_19_united_states_grand_prix",
+      "2024_20_mexico_city_grand_prix",
+      "2024_21_sao_paulo_grand_prix",
+      "2024_22_las_vegas_grand_prix",
+      "2024_23_qatar_grand_prix",
+      "2024_24_abu_dhabi_grand_prix"
+    ]
+  },
+  "permutation_importance_hgb_holdout": [
+    {
+      "feature": "race_progress",
+      "pr_auc_drop_mean": 0.04367408293062137,
+      "pr_auc_drop_std": 0.004618898201299822
+    },
+    {
+      "feature": "tyre_age",
+      "pr_auc_drop_mean": 0.04097312142695164,
+      "pr_auc_drop_std": 0.004905720706329277
+    },
+    {
+      "feature": "lap_delta_field",
+      "pr_auc_drop_mean": 0.0371651921506599,
+      "pr_auc_drop_std": 0.002515122479667261
+    },
+    {
+      "feature": "laps_remaining",
+      "pr_auc_drop_mean": 0.03266608661431671,
+      "pr_auc_drop_std": 0.00804069918801233
+    },
+    {
+      "feature": "lap_delta_stint_best",
+      "pr_auc_drop_mean": 0.02589414197347225,
+      "pr_auc_drop_std": 0.004147531114356747
+    },
+    {
+      "feature": "position",
+      "pr_auc_drop_mean": 0.015049791658362446,
+      "pr_auc_drop_std": 0.004392304757675399
+    },
+    {
+      "feature": "gap_ahead",
+      "pr_auc_drop_mean": 0.014376456625884831,
+      "pr_auc_drop_std": 0.004475597241530643
+    },
+    {
+      "feature": "gap_behind",
+      "pr_auc_drop_mean": 0.011870436398046075,
+      "pr_auc_drop_std": 0.0027202027600045932
+    },
+    {
+      "feature": "lap_delta_prev3",
+      "pr_auc_drop_mean": 0.011178908735059844,
+      "pr_auc_drop_std": 0.003968829671090475
+    },
+    {
+      "feature": "lap_number",
+      "pr_auc_drop_mean": 0.010721150276727914,
+      "pr_auc_drop_std": 0.007533979233802269
+    },
+    {
+      "feature": "stint",
+      "pr_auc_drop_mean": 0.003766546435086046,
+      "pr_auc_drop_std": 0.0010104364628935564
+    },
+    {
+      "feature": "compound_soft",
+      "pr_auc_drop_mean": 0.0005008699882445983,
+      "pr_auc_drop_std": 0.0006244754984954218
+    },
+    {
+      "feature": "neutralized",
+      "pr_auc_drop_mean": 0.00017052582907570724,
+      "pr_auc_drop_std": 5.4425411422179096e-05
+    },
+    {
+      "feature": "rainfall",
+      "pr_auc_drop_mean": 0.0,
+      "pr_auc_drop_std": 0.0
+    },
+    {
+      "feature": "fresh_tyre",
+      "pr_auc_drop_mean": -2.055250582276985e-05,
+      "pr_auc_drop_std": 0.0012116974098216947
+    },
+    {
+      "feature": "compound_medium",
+      "pr_auc_drop_mean": -0.00020899927743672498,
+      "pr_auc_drop_std": 0.0009743290231086565
+    },
+    {
+      "feature": "used_two_dry_compounds",
+      "pr_auc_drop_mean": -0.002299848606653458,
+      "pr_auc_drop_std": 0.007003124135925182
+    },
+    {
+      "feature": "compound_hard",
+      "pr_auc_drop_mean": -0.01389734593491045,
+      "pr_auc_drop_std": 0.005423833949288447
+    },
+    {
+      "feature": "track_temperature",
+      "pr_auc_drop_mean": -0.021256944942364738,
+      "pr_auc_drop_std": 0.006459041749421995
+    },
+    {
+      "feature": "compound_wet",
+      "pr_auc_drop_mean": -0.02999915251191555,
+      "pr_auc_drop_std": 0.0067797975355618455
+    }
+  ],
+  "deployed_model": {
+    "name": "pit_next_lap_classifier",
+    "estimator": "hist_gradient_boosting",
+    "threshold": 0.11114981864800717,
+    "rule_thresholds": {
+      "SOFT": 14,
+      "MEDIUM": 25,
+      "HARD": 19,
+      "WET": 24,
+      "OTHER": 24
+    },
+    "trained_on_races": 24
+  }
+}

@@ -2,29 +2,22 @@ import numpy as np
 import pandas as pd
 
 from app.ml.model_registry import save_model
-from app.ml.predictors import FATIGUE_FEATURES, PIT_FEATURES, baseline_models
+from app.ml.predictors import FATIGUE_FEATURES, baseline_models
 
 
 def train_from_frame(df: pd.DataFrame) -> dict[str, str]:
+    """Fit the tyre, fatigue and weather models on a processed training frame.
+
+    The pit stop model is trained separately on real pit entries, see
+    app/ml/pit_model.py and scripts/train_pit_model.py.
+    """
     models = baseline_models()
     output: dict[str, str] = {}
 
     df = df.copy().fillna(0)
-    if "pit_in" not in df.columns:
-        df["pit_in"] = df.get("PitInTime", 0).astype(str).ne("0")
-    if "gap_to_driver_ahead" not in df.columns:
-        df["gap_to_driver_ahead"] = 3.0
-    if "gap_to_driver_behind" not in df.columns:
-        df["gap_to_driver_behind"] = 3.0
-    df["tyre_performance_drop"] = np.maximum(df["lap_time_delta"], 0) + df["tyre_age"] * 0.03 + df["speed_loss"] * 0.08
-    df["weather_condition"] = df["rainfall"].astype(int)
     df["performance_degradation"] = np.maximum(df.get("performance_degradation", df["lap_time_delta"]), 0)
     df["tyre_degradation"] = df.get("tyre_degradation", df["tyre_age"] * 0.08 + df["speed_loss"] * 0.2 + df["lap_inconsistency"])
     df["stint_length"] = df.get("stint_length", df["tyre_age"])
-    x_pit = df[PIT_FEATURES]
-    y_pit = ((df["tyre_age"] >= 18) | (df["tyre_performance_drop"] > 1.8) | df["pit_in"].astype(bool)).astype(int)
-    models["pitstop_classifier"].fit(x_pit, y_pit)
-    models["pitstop_gain_regressor"].fit(x_pit, np.maximum(df["tyre_performance_drop"] * 1.6, 0.1))
 
     tyre_x = pd.DataFrame(
         {

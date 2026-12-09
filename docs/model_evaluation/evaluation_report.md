@@ -1,23 +1,11 @@
 # Model Evaluation Report
 
-This report evaluates MVP models on heuristic labels derived from public FastF1 telemetry. It is not medical validation.
+Tyre degradation and driver fatigue models, evaluated on heuristic labels computed from their own inputs.
+The scores below are therefore expected to be near 100 % and do NOT measure predictive performance.
+It is not medical validation. The pit stop model is evaluated on real pit entries in `pit_next_lap_report.md`.
 
 - Rows evaluated: 3956
-- Validation type: apparent validation on combined historical training frame
-
-## Pitstop
-
-Confusion matrix: `[[2473, 0], [0, 1483]]`
-
-Top feature importances:
-- tyre_age: 0.5412
-- tyre_performance_drop: 0.2539
-- average_sector_time: 0.0873
-- lap_time_delta: 0.0591
-- track_temperature: 0.0235
-- air_temperature: 0.0171
-- tyre_compound_encoded: 0.0153
-- weather_condition: 0.0027
+- Validation type: apparent validation (same data, heuristic labels)
 
 ## Tyre Degradation
 

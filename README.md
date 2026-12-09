@@ -75,7 +75,8 @@ pytest -q
 
 ## Limits (honest scope)
 
-- Public F1 data has **no ground-truth labels** for optimal strategy or driver fatigue. The models are trained on **heuristic labels** derived from telemetry, so the near-perfect scores in `docs/model_evaluation` are apparent validation, not real predictive performance.
+- The **pit stop model** predicts a real event (pit entry on the next lap, FastF1 `PitInTime`), evaluated by Grand Prix on the 2024 season: see `docs/model_evaluation/pit_next_lap_report.md`. Its performance is modest (PR-AUC around 0.13 for a 3 % base rate).
+- Public F1 data has **no ground-truth labels** for tyre degradation level or driver fatigue. Those models are trained on **heuristic labels** derived from their own inputs, so their near-perfect scores in `docs/model_evaluation/evaluation_report.md` are apparent validation, not real predictive performance.
 - Driver overload risk is a telemetry-based proxy (braking intensity, lap inconsistency, heat, stint length). It is **not** medical injury prediction.
 - This is an internship MVP for analysis and demonstration, not a race-team tool.
 

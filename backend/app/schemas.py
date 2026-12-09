@@ -65,6 +65,13 @@ class PredictionRequest(BaseModel):
     race_duration: float = 3600.0
     lap_inconsistency: float = 0.3
     stint_length: float | None = None
+    # Optional race context used by the next-lap pit stop classifier.
+    total_laps: int | None = Field(default=None, ge=1)
+    position: int | None = Field(default=None, ge=1)
+    stint: int | None = Field(default=None, ge=1)
+    fresh_tyre: bool | None = None
+    used_two_dry_compounds: bool | None = None
+    safety_car: bool = False
 
 
 class PitStopPrediction(BaseModel):
@@ -72,6 +79,9 @@ class PitStopPrediction(BaseModel):
     best_pit_stop_lap: int
     estimated_performance_gain: float
     confidence: float
+    pit_next_lap_probability: float | None = None
+    decision_threshold: float | None = None
+    model_source: str | None = None
 
 
 class CategoryPrediction(BaseModel):

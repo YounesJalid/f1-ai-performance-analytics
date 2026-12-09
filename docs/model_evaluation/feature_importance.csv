@@ -1,14 +1,4 @@
 model,feature,importance
-pitstop,tyre_age,0.5412067526712543
-pitstop,tyre_performance_drop,0.2538634216721742
-pitstop,average_sector_time,0.08728492332547809
-pitstop,lap_time_delta,0.059148960357938304
-pitstop,track_temperature,0.023460022116841967
-pitstop,air_temperature,0.017094618295769675
-pitstop,tyre_compound_encoded,0.015275610152831468
-pitstop,weather_condition,0.0026656914077120204
-pitstop,gap_to_driver_ahead,0.0
-pitstop,gap_to_driver_behind,0.0
 tyre_degradation,tyre_wear_index,1.0
 tyre_degradation,degradation_rate,0.0
 tyre_degradation,speed_loss,0.0

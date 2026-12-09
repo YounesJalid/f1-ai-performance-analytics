@@ -8,19 +8,14 @@ except ModuleNotFoundError:
     import scripts._path  # noqa: F401
 import numpy as np
 import pandas as pd
-from sklearn.metrics import classification_report, confusion_matrix, mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import classification_report, confusion_matrix
 
 from app.ml.model_registry import load_model
-from app.ml.predictors import FATIGUE_FEATURES, PIT_FEATURES
+from app.ml.predictors import FATIGUE_FEATURES
 
 
 def _prepare(df: pd.DataFrame) -> pd.DataFrame:
     data = df.copy().fillna(0)
-    data["pit_in"] = data.get("pit_in", data.get("PitInTime", 0).astype(str).ne("0"))
-    data["gap_to_driver_ahead"] = data.get("gap_to_driver_ahead", 3.0)
-    data["gap_to_driver_behind"] = data.get("gap_to_driver_behind", 3.0)
-    data["tyre_performance_drop"] = np.maximum(data["lap_time_delta"], 0) + data["tyre_age"] * 0.03 + data["speed_loss"] * 0.08
-    data["weather_condition"] = data["rainfall"].astype(int)
     data["performance_degradation"] = np.maximum(data.get("performance_degradation", data["lap_time_delta"]), 0)
     data["tyre_degradation"] = data.get("tyre_degradation", data["tyre_age"] * 0.08 + data["speed_loss"] * 0.2 + data["lap_inconsistency"])
     data["stint_length"] = data.get("stint_length", data["tyre_age"])
@@ -88,27 +83,16 @@ def main() -> None:
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    pit_model = load_model("pitstop_classifier")
-    pit_gain = load_model("pitstop_gain_regressor")
     tyre_model = load_model("tyre_degradation_classifier")
     fatigue_model = load_model("fatigue_classifier")
 
-    reports: dict[str, object] = {"dataset_rows": int(len(df)), "note": "Metrics are apparent validation on heuristic labels for MVP demonstration."}
-
-    x_pit = df[PIT_FEATURES]
-    y_pit = ((df["tyre_age"] >= 18) | (df["tyre_performance_drop"] > 1.8) | df["pit_in"].astype(bool)).astype(int)
-    pit_pred = pit_model.predict(x_pit)
-    reports["pitstop"] = {
-        "classification_report": classification_report(y_pit, pit_pred, output_dict=True),
-        "confusion_matrix": confusion_matrix(y_pit, pit_pred).tolist(),
-        "feature_importance": _feature_importance(pit_model, PIT_FEATURES),
-    }
-    gain_target = np.maximum(df["tyre_performance_drop"] * 1.6, 0.1)
-    gain_pred = pit_gain.predict(x_pit)
-    reports["pitstop_gain_regression"] = {
-        "mae": float(mean_absolute_error(gain_target, gain_pred)),
-        "rmse": float(mean_squared_error(gain_target, gain_pred) ** 0.5),
-        "r2": float(r2_score(gain_target, gain_pred)),
+    reports: dict[str, object] = {
+        "dataset_rows": int(len(df)),
+        "note": (
+            "Apparent validation on heuristic labels computed from the model inputs: these scores only show that the "
+            "trees reproduce the labelling rules, not predictive performance. The pit stop model is evaluated "
+            "separately on real pit entries (pit_next_lap_report.md)."
+        ),
     }
 
     x_tyre, y_tyre = _tyre_frame(df)
@@ -129,7 +113,7 @@ def main() -> None:
 
     (output_dir / "metrics.json").write_text(json.dumps(reports, indent=2), encoding="utf-8")
     rows = []
-    for model_name in ("pitstop", "tyre_degradation", "driver_fatigue_overload"):
+    for model_name in ("tyre_degradation", "driver_fatigue_overload"):
         for item in reports[model_name]["feature_importance"]:
             rows.append({"model": model_name, **item})
     pd.DataFrame(rows).to_csv(output_dir / "feature_importance.csv", index=False)
@@ -137,13 +121,15 @@ def main() -> None:
     md = [
         "# Model Evaluation Report",
         "",
-        "This report evaluates MVP models on heuristic labels derived from public FastF1 telemetry. It is not medical validation.",
+        "Tyre degradation and driver fatigue models, evaluated on heuristic labels computed from their own inputs.",
+        "The scores below are therefore expected to be near 100 % and do NOT measure predictive performance.",
+        "It is not medical validation. The pit stop model is evaluated on real pit entries in `pit_next_lap_report.md`.",
         "",
         f"- Rows evaluated: {len(df)}",
-        "- Validation type: apparent validation on combined historical training frame",
+        "- Validation type: apparent validation (same data, heuristic labels)",
         "",
     ]
-    for model_name in ("pitstop", "tyre_degradation", "driver_fatigue_overload"):
+    for model_name in ("tyre_degradation", "driver_fatigue_overload"):
         md.append(f"## {model_name.replace('_', ' ').title()}")
         md.append("")
         md.append(f"Confusion matrix: `{reports[model_name]['confusion_matrix']}`")
