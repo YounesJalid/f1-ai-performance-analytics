@@ -1,0 +1,79 @@
+[
+{
+"date": "2024-03-09T16:20:00+00:00",
+"lap_number": 1,
+"category": "Flag",
+"flag": "GREEN",
+"message": "GREEN LIGHT - PIT EXIT OPEN"
+},
+{
+"date": "2024-03-09T17:03:59+00:00",
+"lap_number": 1,
+"category": "Flag",
+"flag": "GREEN",
+"message": "GREEN LIGHT - PIT EXIT OPEN"
+},
+{
+"date": "2024-03-09T17:13:31+00:00",
+"lap_number": 7,
+"category": "Flag",
+"flag": "YELLOW",
+"message": "YELLOW IN TRACK SECTOR 15"
+},
+{
+"date": "2024-03-09T17:13:48+00:00",
+"lap_number": 7,
+"category": "Flag",
+"flag": "DOUBLE YELLOW",
+"message": "DOUBLE YELLOW IN TRACK SECTOR 15"
+},
+{
+"date": "2024-03-09T17:13:50+00:00",
+"lap_number": 7,
+"category": "Flag",
+"flag": "YELLOW",
+"message": "YELLOW IN TRACK SECTOR 14"
+},
+{
+"date": "2024-03-09T17:14:05+00:00",
+"lap_number": 7,
+"category": "SafetyCar",
+"flag": null,
+"message": "SAFETY CAR DEPLOYED"
+},
+{
+"date": "2024-03-09T17:19:35+00:00",
+"lap_number": 9,
+"category": "Flag",
+"flag": "CLEAR",
+"message": "CLEAR IN TRACK SECTOR 2"
+},
+{
+"date": "2024-03-09T17:19:38+00:00",
+"lap_number": 9,
+"category": "Flag",
+"flag": "CLEAR",
+"message": "CLEAR IN TRACK SECTOR 14"
+},
+{
+"date": "2024-03-09T17:19:41+00:00",
+"lap_number": 9,
+"category": "Flag",
+"flag": "CLEAR",
+"message": "CLEAR IN TRACK SECTOR 15"
+},
+{
+"date": "2024-03-09T17:20:12+00:00",
+"lap_number": 9,
+"category": "SafetyCar",
+"flag": null,
+"message": "SAFETY CAR IN THIS LAP"
+},
+{
+"date": "2024-03-09T17:20:51+00:00",
+"lap_number": 9,
+"category": "Flag",
+"flag": "CLEAR",
+"message": "TRACK CLEAR"
+}
+]
