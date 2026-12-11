@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useRef, useState } from 'react'
 import type { PitProbabilityResponse, RaceSequenceResponse } from '../api'
-import { buildCircuitGeometry } from './CircuitMap'
+import { buildCircuitGeometry } from './circuitGeometry'
 import { PitProbabilityPanel } from './PitProbabilityPanel'
 
 // ─── colors ───────────────────────────────────────────────────────────────────
