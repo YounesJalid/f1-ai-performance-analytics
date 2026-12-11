@@ -160,15 +160,17 @@ A `Dockerfile` and `docker-compose.yml` are provided for the backend.
 
 ```bash
 cd backend
-pytest -q            # 89 tests: data pipeline, pit dataset (label alignment, no future data),
+pytest -q            # 93 tests: data pipeline, pit dataset (label alignment, no future data),
                      # grouped evaluation, out-of-fold replay scores (no race scored by a model that saw it),
-                     # OpenF1 client and adapter (recorded OpenF1 responses), rule-based scores, API routes.
+                     # OpenF1 client and adapter (recorded OpenF1 responses), live timing, rule-based scores,
+                     # API routes.
                      # No network or FastF1 cache needed.
 cd ../frontend
+npm run lint         # ESLint, no rule disabled
 npm run build        # TypeScript check + production build
 ```
 
-Both run on every push (all branches) and pull request through GitHub Actions (`.github/workflows/ci.yml`).
+All three run on every push (all branches) and pull request through GitHub Actions (`.github/workflows/ci.yml`).
 
 ## Limits (honest scope)
 
