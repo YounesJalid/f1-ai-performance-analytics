@@ -155,6 +155,7 @@ export type PredictionPayload = {
   race_duration: number
   lap_inconsistency: number
   stint_length: number
+  total_laps?: number
 }
 
 export type PitStopPrediction = {

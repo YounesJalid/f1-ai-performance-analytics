@@ -94,6 +94,7 @@ function buildPayload(
   driverCode: string,
   laps: Lap[],
   weather: WeatherPoint[],
+  sequence: RaceSequenceResponse | null,
 ): PredictionPayload | null {
   if (!laps.length) return null
   const last = laps.at(-1)!
@@ -135,7 +136,16 @@ function buildPayload(
     race_duration: Math.max(1, nof(last.lap_number, 1) * avgLap),
     lap_inconsistency: Math.max(0, inconsistency),
     stint_length: Math.max(0, nof(last.tyre_age, 0)),
+    total_laps: raceLength(laps, sequence),
   }
+}
+
+// Laps in the race: the leader's last lap, not the selected driver's (a retired driver stops early).
+function raceLength(laps: Lap[], sequence: RaceSequenceResponse | null): number {
+  const lapNumbers = [...(sequence?.rows ?? []), ...laps]
+    .map((r) => r.lap_number)
+    .filter((n): n is number => n != null && Number.isFinite(n))
+  return Math.max(1, ...lapNumbers.map(Math.round))
 }
 
 // ─── sub-components ───────────────────────────────────────────────────────────
@@ -530,7 +540,7 @@ export default function App() {
   const currentFrame: TelemetryFrame | undefined = telemetry?.frames[playbackIndex]
   const telemetryAvailable = telemetry?.telemetry_available !== false && Boolean(telemetry?.frames.length)
   const currentLap = laps.at(Math.min(laps.length - 1, Math.max(0, Math.floor((playbackIndex / Math.max(1, telemetry?.frames.length ?? 1)) * laps.length))))
-  const payload = useMemo(() => buildPayload(dataset, driverCode, laps, weather), [dataset, driverCode, laps, weather])
+  const payload = useMemo(() => buildPayload(dataset, driverCode, laps, weather, sequence), [dataset, driverCode, laps, weather, sequence])
 
   // ── actions ──
   async function runAnalysis() {

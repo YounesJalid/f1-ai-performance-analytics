@@ -48,6 +48,13 @@ def predict_pitstop(payload: dict) -> dict:
     # whether the driver pits on the next lap.
     gain = round(max(features["tyre_performance_drop"] * 1.6, 0.2), 2)
     best_lap = current_lap + 1 if pit_now else current_lap + max(1, int(6 - min(features["tyre_age"] / 5, 5)))
+    # The suggested lap cannot fall after the chequered flag; with no lap left, there is nothing to pit for.
+    total_laps = payload.get("total_laps")
+    if total_laps:
+        total_laps = int(total_laps)
+        if current_lap >= total_laps:
+            pit_now = False
+        best_lap = min(best_lap, total_laps)
     return {
         "action": "PIT_NOW" if pit_now else "STAY_OUT",
         "best_pit_stop_lap": best_lap,
