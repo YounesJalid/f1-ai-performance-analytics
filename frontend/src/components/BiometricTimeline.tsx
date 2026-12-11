@@ -3,6 +3,7 @@ import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
   ResponsiveContainer, ReferenceLine, Legend,
 } from 'recharts'
+import type { DotItemDotProps } from 'recharts'
 import type { BiometricTimelineResponse } from '../api'
 
 const COMPOUND_COLORS: Record<string, string> = {
@@ -137,10 +138,10 @@ export function BiometricTimeline({ data }: { data: BiometricTimelineResponse | 
               formatter={(v:unknown, name?:string|number) => name === 'Lap Time' ? [`${(v as number).toFixed(3)}s`, name] : [`${v} laps`, String(name ?? '')]} />
             <Legend wrapperStyle={{ fontSize:9 }} />
             {pitLines}
-            <Line isAnimationActive={false} yAxisId="lt" type="monotone" dataKey="lap_time" name="Lap Time" stroke="#00ff88" strokeWidth={1.5} dot={(p:any) => {
+            <Line isAnimationActive={false} yAxisId="lt" type="monotone" dataKey="lap_time" name="Lap Time" stroke="#00ff88" strokeWidth={1.5} dot={(p: DotItemDotProps) => {
               const cmpd = laps[p.index]?.compound ?? ''
               const col = COMPOUND_COLORS[cmpd] ?? '#6b7280'
-              return <circle key={p.key} cx={p.cx} cy={p.cy} r={3} fill={col} stroke="none" />
+              return <circle key={`lap-dot-${p.index}`} cx={p.cx} cy={p.cy} r={3} fill={col} stroke="none" />
             }} connectNulls />
             <Line isAnimationActive={false} yAxisId="ta" type="stepAfter" dataKey="tyre_age" name="Tyre Age" stroke="#6b7280" strokeWidth={1} dot={false} strokeDasharray="3 3" connectNulls />
           </LineChart>

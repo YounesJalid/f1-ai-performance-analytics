@@ -1,15 +1,8 @@
 import { useMemo } from 'react'
-import type { CircuitInfo, CircuitMapResponse, TelemetryFrame } from '../api'
+import type { CircuitCorner, CircuitInfo, CircuitMapResponse, TelemetryFrame } from '../api'
 
 // ─── types ────────────────────────────────────────────────────────────────────
-interface Corner {
-  Number?: number
-  X?: number
-  Y?: number
-  Letter?: string
-  Angle?: number
-  Distance?: number
-}
+type Corner = CircuitCorner
 
 interface Pt { x: number; y: number }
 
@@ -101,7 +94,7 @@ export function CircuitMap({
   const geo = useMemo(
     () =>
       circuitMap?.corners?.length
-        ? buildCircuitGeometry(circuitMap.corners as any, circuitMap.rotation)
+        ? buildCircuitGeometry(circuitMap.corners, circuitMap.rotation)
         : null,
     [circuitMap],
   )

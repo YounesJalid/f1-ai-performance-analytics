@@ -1,4 +1,4 @@
-import type { CategoryPrediction, RaceAnalysis } from '../api'
+import type { CategoryPrediction, PredictionPayload, RaceAnalysis } from '../api'
 
 // ─── Gauge ────────────────────────────────────────────────────────────────────
 function Gauge({ label, value, min = 0, max = 100, unit = '', color, danger, warn }:
@@ -61,7 +61,7 @@ function RiskBar({ label, value, max = 1, color, fmt }:
 }
 
 // ─── G-Force simulation from braking/speed data ──────────────────────────────
-function calcGForces(payload: Record<string, number>) {
+function calcGForces(payload: Pick<PredictionPayload, 'braking_intensity' | 'high_speed_exposure'>) {
   const braking = payload.braking_intensity ?? 0.55
   const highSpd = payload.high_speed_exposure ?? 0.72
   // Deterministic estimates from telemetry proxies (no random noise)
@@ -80,7 +80,7 @@ export function BiometricsPanel({
 }: {
   fatigue?: CategoryPrediction
   raceAnalysis?: RaceAnalysis
-  payload: Record<string, number | boolean | string> | null
+  payload: PredictionPayload | null
 }) {
   if (!fatigue || !payload) {
     return (
@@ -94,7 +94,7 @@ export function BiometricsPanel({
   }
 
   const f = fatigue.factors as Record<string, number>
-  const numPayload = payload as Record<string, number>
+  const numPayload = payload
 
   // ── Biometrics (from simulate_biometrics output stored in factors) ──
   const hr       = f.heart_rate_estimate   ?? 145

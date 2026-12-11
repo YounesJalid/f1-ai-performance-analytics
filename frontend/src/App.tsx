@@ -754,7 +754,7 @@ export default function App() {
               <BiometricsPanel
                 fatigue={predictions.fatigue}
                 raceAnalysis={predictions.raceAnalysis}
-                payload={payload as any}
+                payload={payload}
               />
             )}
           </Panel>
