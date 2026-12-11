@@ -28,6 +28,15 @@ const TelTip = ({
   )
 }
 
+// ─── numeric helpers ─────────────────────────────────────────────────────────
+type NumericChannel = 'speed' | 'throttle' | 'brake_pct' | 'rpm'
+const channel = (frames: TelemetryFrame[], key: NumericChannel): number[] =>
+  frames.map((f) => f[key]).filter((v): v is number => v != null)
+const mean = (vals: number[]) => (vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0)
+
+type Html2Canvas = (el: HTMLElement, opts: object) => Promise<HTMLCanvasElement>
+const pageWindow = window as Window & { html2canvas?: Html2Canvas }
+
 // ─── DRS strip ────────────────────────────────────────────────────────────────
 function DRSStrip({ frames }: { frames: TelemetryFrame[] }) {
   if (!frames.length) return null
@@ -99,12 +108,12 @@ export function TelemetryCharts({
     const el = chartRef.current
     if (!el) return
     // Use dynamic script injection for html2canvas (no npm dep needed)
-    const loadH2C = (): Promise<(el: HTMLElement, opts: object) => Promise<HTMLCanvasElement>> =>
+    const loadH2C = (): Promise<Html2Canvas> =>
       new Promise((resolve, reject) => {
-        if ((window as any).html2canvas) { resolve((window as any).html2canvas); return }
+        if (pageWindow.html2canvas) { resolve(pageWindow.html2canvas); return }
         const s = document.createElement('script')
         s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'
-        s.onload = () => resolve((window as any).html2canvas)
+        s.onload = () => (pageWindow.html2canvas ? resolve(pageWindow.html2canvas) : reject(new Error('html2canvas missing')))
         s.onerror = reject
         document.head.appendChild(s)
       })
@@ -134,9 +143,9 @@ export function TelemetryCharts({
           <span>Speed <span className="tel-unit">km/h</span></span>
           <div className="tel-chart-stats">
             {(() => {
-              const vals = frames.map((f: any) => f.speed).filter((v: any) => v != null) as number[]
+              const vals = channel(frames, 'speed')
               if (!vals.length) return null
-              const mn = Math.min(...vals), mx = Math.max(...vals), av = vals.reduce((a:number,b:number)=>a+b,0)/vals.length
+              const mn = Math.min(...vals), mx = Math.max(...vals), av = mean(vals)
               return <><span className="tel-stat">Min <strong style={{color:'#00d2ff'}}>{mn.toFixed(0)} km/h</strong></span>
                 <span className="tel-stat">Max <strong style={{color:'#00d2ff'}}>{mx.toFixed(0)} km/h</strong></span>
                 <span className="tel-stat">Avg <strong style={{color:'#00d2ff'}}>{av.toFixed(0)} km/h</strong></span></>
@@ -175,10 +184,8 @@ export function TelemetryCharts({
           <span>Throttle <span className="tel-unit">%</span> / Brake</span>
           <div className="tel-chart-stats">
             {(() => {
-              const tVals = frames.map((f:any)=>f.throttle).filter((v:any)=>v!=null) as number[]
-              const bVals = frames.map((f:any)=>f.brake_pct).filter((v:any)=>v!=null) as number[]
-              const tAvg = tVals.length ? tVals.reduce((a:number,b:number)=>a+b,0)/tVals.length : 0
-              const bAvg = bVals.length ? bVals.reduce((a:number,b:number)=>a+b,0)/bVals.length : 0
+              const tAvg = mean(channel(frames, 'throttle'))
+              const bAvg = mean(channel(frames, 'brake_pct'))
               return <><span className="tel-stat">Throttle avg <strong style={{color:'#00ff88'}}>{tAvg.toFixed(0)}%</strong></span>
                 <span className="tel-stat">Brake avg <strong style={{color:'#e10600'}}>{bAvg.toFixed(0)}%</strong></span></>
             })()}
@@ -212,9 +219,9 @@ export function TelemetryCharts({
           <span>Engine RPM</span>
           <div className="tel-chart-stats">
             {(() => {
-              const vals = frames.map((f:any)=>f.rpm).filter((v:any)=>v!=null) as number[]
+              const vals = channel(frames, 'rpm')
               if (!vals.length) return null
-              const mn=Math.min(...vals),mx=Math.max(...vals),av=vals.reduce((a:number,b:number)=>a+b,0)/vals.length
+              const mn = Math.min(...vals), mx = Math.max(...vals), av = mean(vals)
               return <><span className="tel-stat">Min <strong style={{color:'#ffb700'}}>{mn.toFixed(0)}</strong></span>
                 <span className="tel-stat">Max <strong style={{color:'#ffb700'}}>{mx.toFixed(0)}</strong></span>
                 <span className="tel-stat">Avg <strong style={{color:'#ffb700'}}>{av.toFixed(0)}</strong></span></>
