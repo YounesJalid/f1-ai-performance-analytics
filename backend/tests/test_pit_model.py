@@ -150,3 +150,40 @@ def test_predict_pitstop_uses_trained_bundle(monkeypatch) -> None:
     assert 0 <= result["pit_next_lap_probability"] <= 1
     assert result["action"] == ("PIT_NOW" if result["pit_next_lap_probability"] >= 0.3 else "STAY_OUT")
     assert result["best_pit_stop_lap"] >= PAYLOAD["current_lap"]
+
+
+@pytest.mark.parametrize(
+    ("current_lap", "tyre_age", "compound", "action", "best_lap"),
+    [
+        (55, 2, "SOFT", "STAY_OUT", 57),  # the stay-out window (lap 60) is capped at the race length
+        (56, 28, "MEDIUM", "PIT_NOW", 57),  # pitting at the end of the penultimate lap is still possible
+        (57, 28, "MEDIUM", "STAY_OUT", 57),  # final lap: no lap left to pit on
+        (60, 28, "MEDIUM", "STAY_OUT", 57),  # inconsistent input: still bounded by the race length
+    ],
+)
+def test_predict_pitstop_never_suggests_a_lap_after_the_finish(
+    monkeypatch, current_lap, tyre_age, compound, action, best_lap
+) -> None:
+    monkeypatch.setattr(predictors, "load_model", lambda name: None)
+    payload = {**PAYLOAD, "current_lap": current_lap, "tyre_age": tyre_age, "tyre_compound": compound}
+    result = predictors.predict_pitstop(payload)
+    assert result["action"] == action
+    assert result["best_pit_stop_lap"] == best_lap
+
+
+def test_predict_pitstop_model_cannot_pit_on_the_final_lap(monkeypatch) -> None:
+    df = _synthetic_dataset()
+    model = HistGradientBoostingClassifier(max_iter=30, random_state=0).fit(df[PIT_NEXT_LAP_FEATURES], df[TARGET])
+    bundle = {"model": model, "features": PIT_NEXT_LAP_FEATURES, "threshold": 0.0}  # every probability says pit
+    monkeypatch.setattr(predictors, "load_model", lambda name: bundle)
+    result = predictors.predict_pitstop({**PAYLOAD, "current_lap": 57})
+    assert result["action"] == "STAY_OUT"
+    assert result["best_pit_stop_lap"] == 57
+
+
+def test_predict_pitstop_without_total_laps_is_unchanged(monkeypatch) -> None:
+    monkeypatch.setattr(predictors, "load_model", lambda name: None)
+    payload = {key: value for key, value in PAYLOAD.items() if key != "total_laps"}
+    result = predictors.predict_pitstop({**payload, "current_lap": 57})
+    assert result["action"] == "PIT_NOW"
+    assert result["best_pit_stop_lap"] == 58
