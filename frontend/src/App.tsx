@@ -50,6 +50,7 @@ import { StrategySimulator } from './components/StrategySimulator'
 import { BiometricsPanel } from './components/BiometricsPanel'
 import { BiometricTimeline } from './components/BiometricTimeline'
 import { FatigueHeatmap } from './components/FatigueHeatmap'
+import { datasetForRace, raceMenuOptions } from './raceMenu'
 
 // ─── types ───────────────────────────────────────────────────────────────────
 
@@ -237,6 +238,8 @@ function ControlStrip({
   collectionMessage: string | null
 }) {
   const selectedSession = sessions.find((s) => s.dataset === dataset)
+  const selectedRace = races.find((r) => r.dataset === dataset)
+  const raceMenu = useMemo(() => raceMenuOptions(races), [races])
 
   return (
     <nav className="control-strip">
@@ -252,8 +255,12 @@ function ControlStrip({
 
         <label className="ctrl-field ctrl-wide">
           <span>Race</span>
-          <select value={dataset} onChange={(e) => onDataset(e.target.value)} disabled={!races.length}>
-            {races.map((r) => <option key={r.dataset} value={r.dataset}>{r.grand_prix}</option>)}
+          <select value={selectedRace?.race_slug ?? ''} disabled={!raceMenu.length}
+            onChange={(e) => {
+              const next = datasetForRace(races, e.target.value, selectedRace?.session)
+              if (next) onDataset(next)
+            }}>
+            {raceMenu.map((r) => <option key={r.race_slug} value={r.race_slug}>{r.grand_prix}</option>)}
           </select>
         </label>
 
@@ -376,7 +383,7 @@ export default function App() {
         const data = (await api.races(season)).filter((r) => ['R', 'Q', 'S'].includes(String(r.session).toUpperCase()))
         if (!live) return
         setRaces(data)
-        setDataset((cur) => data.some((r) => r.dataset === cur) ? cur : data[0]?.dataset ?? '')
+        setDataset((cur) => data.some((r) => r.dataset === cur) ? cur : raceMenuOptions(data)[0]?.dataset ?? '')
       } catch (e) {
         if (!live) return
         setRaces([]); setDataset('')
