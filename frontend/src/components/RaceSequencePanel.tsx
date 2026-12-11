@@ -61,7 +61,7 @@ export function RaceSequencePanel({
   driverCode: string
 }) {
   const [view, setView] = useState<SeqView>('position evolution')
-  const rows = sequence?.rows ?? []
+  const rows = useMemo(() => sequence?.rows ?? [], [sequence])
 
   // All unique drivers in this dataset
   const allDrivers = useMemo(

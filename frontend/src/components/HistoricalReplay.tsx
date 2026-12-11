@@ -144,7 +144,7 @@ export function HistoricalReplay({
   const clockRef = useRef<number | null>(null)
   const lastNow = useRef<number | null>(null)
 
-  const rows = sequence?.rows ?? []
+  const rows = useMemo(() => sequence?.rows ?? [], [sequence])
 
   // Average lap time — used to set animation tick speed
   const avgLapTime = useMemo(() => {

@@ -308,6 +308,9 @@ export default function App() {
   const [drivers, setDrivers] = useState<Driver[]>([])
   const [profiles, setProfiles] = useState<DriverProfile[]>([])
   const [driverCode, setDriverCode] = useState('')
+  // Latest selection, read when a new race loads to keep the same driver; not a reason to reload the race.
+  const driverCodeRef = useRef(driverCode)
+  useEffect(() => { driverCodeRef.current = driverCode }, [driverCode])
   const [comparisonDriver, setComparisonDriver] = useState('')
   const [circuit, setCircuit] = useState<CircuitInfo | null>(null)
   const [circuitMap, setCircuitMap] = useState<CircuitMapResponse | null>(null)
@@ -407,7 +410,8 @@ export default function App() {
         api.gapChart(dataset).then(setGapChart).catch(() => setGapChart(null))
         api.pitProbabilities(dataset).then(setPitProbabilities).catch(() => setPitProbabilities(null))
         api.racePredictor(dataset).then(setRacePredictorData).catch(() => setRacePredictorData(null))
-        const nextDrv = driverData.some((d) => d.code === driverCode) ? driverCode : driverData[0]?.code ?? ''
+        const current = driverCodeRef.current
+        const nextDrv = driverData.some((d) => d.code === current) ? current : driverData[0]?.code ?? ''
         setDriverCode(nextDrv)
         setComparisonDriver((cur) => cur && cur !== nextDrv && telCodes.has(cur) ? cur : '')
       } catch (e) {
